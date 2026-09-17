@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| 版本 | V1.0 |
-| 日期 | 2026-09-16 |
+| 版本 | V1.1 |
+| 日期 | 2026-09-17 |
 | 适用 | 所有为本项目写代码的成员 |
 | 依据 | 《坠塔》游戏策划文档 V0.5 + 技术选型评审结论 |
 | 维护 | 技术负责人（改规则先改这份文档，再写代码） |
@@ -165,7 +165,10 @@ Core 是纯 C# 规则引擎，承载：四属性与受伤分配、恢复与上�
 - 版本控制统一用 **Git，仓库托管在 GitHub**。原 Plastic（`.plastic/`、`ignore.conf`）已废弃，两者已被 `.gitignore` 排除，不要再往 Plastic 提交。
 - 🔴 禁止提交：`Library/` `Temp/` `Logs/` `obj/` `UserSettings/` `.plastic/` `.vs/` `*.csproj` `*.sln` 等（根目录 `.gitignore` 已配置，`.gitattributes` 统一换行符，两者都不许改坏）。`ProjectSettings/`（含 `ProjectVersion.txt`）与 `Packages/` **必须提交**。
 - `.meta` 文件与资产同进同出，绝不出现"改了资产丢了 meta"的提交。
-- 分支约定：`main` 始终保持可编译、测试绿；每次任务开 `feat/模块-事项` 或 `fix/模块-事项` 分支，完成后合回 `main`。两人在改同一场景/同一 prefab 时，后动的人先 `git pull` 再开工。
+- 协作模式：**共享仓库，禁止 Fork 流程**。两人对同一仓库都有写权限：克隆 → 开分支 → push → Pull Request → 另一人审查合并（GitHub 免费版私有仓库不能 Fork，也不需要）。
+- 大文件：单文件超过 50MB 先在群里报备（GitHub 硬限制 100MB 直接拒收）；正式引入大贴图/音频时配置 Git LFS，配置之前此类文件不进库。
+- 分支与合并：`main` 始终保持可编译、测试绿；每次任务开 `feat/模块-事项` 或 `fix/模块-事项` 分支，完成后 push 并发起 PR，由**另一人**合并（兼作 §9 的代码互审）；PR 描述写清做了什么、怎么验证的。
+- 推送纪律：开工第一步、推送前一步都 `git pull`；push 被拒（non-fast-forward）时先 `git pull --rebase` 再重推。🔴 禁止 `git push --force`（尤其对 `main`）。
 - 提交粒度：**一次提交一件事**（一个功能、一个修复、一组数据表）。禁止"顺手"把无关改动带进提交。
 - 提交信息格式：`模块: 摘要`，例：`战斗: 受击分配面板接入Core结算`、`网络: 分路语音频道切换`。
 - 场景与 prefab 是合并重灾区：**改场景/共享 prefab 前在群里报备**；冲突解不动的场景/prefab，以先提交方为准，后提交方基于新 main 重做自己的改动。
@@ -185,10 +188,12 @@ Core 是纯 C# 规则引擎，承载：四属性与受伤分配、恢复与上�
 
 ```
 git pull → 读 DEVELOPMENT.md + BOARD.md → 查 CODEMAP.md 定位 →
-修改代码并自测 → 更新 BOARD.md（及 CODEMAP.md）→ 连同代码一起提交
+修改代码并自测 → 更新 BOARD.md（及 CODEMAP.md）→ commit →
+git pull --rebase → push（非 main 分支则发 PR，等互审合并）
 ```
 
 🔴 **文档与代码不同步的提交视为不完整提交**，评审可直接打回。
+🔴 解决 BOARD.md / CODEMAP.md 的合并冲突时，**必须保留双方条目**（公示板是追加式日志，条目署名 `@GitHub用户名`），禁止用自己版本整文件覆盖——AI 执行合并时尤其要遵守这条。
 
 ---
 
