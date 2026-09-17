@@ -1,0 +1,46 @@
+# ===== Unity / 团结引擎生成目录（禁止提交）=====
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# ===== Plastic 版本控制残留（已废弃，改用 Git）=====
+.plastic/
+ignore.conf
+
+# ===== AI 工具本机状态（会话级，禁止提交；CODELY.md 与 .codelyignore 除外）=====
+.mimosa/
+.codely-cli/
+screenshots/
+
+# ===== IDE / 构建产物 =====
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.booproj
+*.pidb
+*.mdb
+*.opendb
+*.VC.db
+
+# ===== 打包产物 =====
+*.apk
+*.aab
+*.unitypackage
+sysinfo.txt
+crashlytics-build.properties
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 注意：ProjectSettings/ 与 Packages/ 必须提交（含 ProjectVersion.txt，用于锁定编辑器版本）
