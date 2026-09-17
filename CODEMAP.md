@@ -23,7 +23,7 @@ Assets/
 │   ├── Networking/           # 待建：NGO 封装、意图/分发、会话（asmdef: Networking）
 │   ├── Gameplay/             # 待建：MonoBehaviour 表现层（asmdef: Gameplay）
 │   ├── UI/                   # 【已建】uGUI 界面（asmdef: UI，引用 UnityEngine.UI / Unity.TextMeshPro）
-│   │   ├── boot/             # Boot 场景根 + 主菜单（BootSceneRoot / MainMenuPanel + prefab）
+│   │   ├── boot/             # 主菜单（MainMenuPanel + MenuButtonMotion；BootSceneRoot prefab 为场景根容器，无脚本）
 │   │   └── settings/         # 设置面板（SettingsPanel + prefab）
 │   ├── Data/                 # 待建：ScriptableObject / JSON 数值配置
 │   ├── Tests/                # 待建：EditMode / PlayMode
@@ -44,7 +44,7 @@ Assets/
 | Core 规则引擎 | 属性/伤害/恢复/内奸抽取/投票/事件结算/对局状态机 | 待建 | — | `Assets/_Project/Core/` |
 | Networking | 意图上行、按可见性分发下行、会话与重连 | 待建 | — | `Assets/_Project/Networking/` |
 | Gameplay | 场景内表现：移动、动画、交互、战斗演出 | 待建 | — | `Assets/_Project/Gameplay/` |
-| UI | 界面与面板，只订阅 Core 事件做渲染 | 已起步（主菜单落地） | MainMenuPanel、SettingsPanel、BootSceneRoot | `Assets/_Project/UI/` |
+| UI | 界面与面板，只订阅 Core 事件做渲染 | 已起步（主菜单落地） | MainMenuPanel、SettingsPanel、MenuButtonMotion | `Assets/_Project/UI/` |
 | GM/调试 | F1 面板：指定内奸、发道具、跳层、加速 | 待建 | — | `Assets/_Project/Gameplay/GM/` |
 | 遥测 | 每局 JSON 日志落盘（种子+意图流+结果） | 待建 | — | `Assets/_Project/Networking/Telemetry/` |
 
@@ -54,9 +54,9 @@ Assets/
 
 | 接口/类 | 模块 | 职责 | 文件路径 |
 |---|---|---|---|
-| MainMenuPanel ｜ UI ｜ 主菜单按钮分发（开始游戏/一起玩为待接入桩） ｜ `Assets/_Project/UI/boot/MainMenuPanel.cs` |
+| MainMenuPanel ｜ UI ｜ 主菜单按钮分发、toast 与退出弹窗（开始/图鉴/成就为待接入桩） ｜ `Assets/_Project/UI/boot/MainMenuPanel.cs` |
 | SettingsPanel ｜ UI ｜ 设置面板：音量与开关 ｜ `Assets/_Project/UI/settings/SettingsPanel.cs` |
-| BootSceneRoot ｜ UI ｜ Boot 场景根：实例化主菜单 ｜ `Assets/_Project/UI/boot/BootSceneRoot.cs` |
+| MenuButtonMotion ｜ UI ｜ 主菜单文字按钮悬停位移 ｜ `Assets/_Project/UI/boot/MenuButtonMotion.cs` |
 
 ## 4. 数据表（数值配置）
 
@@ -72,9 +72,11 @@ Assets/
 |---|---|---|
 | Boot | 入口场景：主菜单（只含 BootSceneRoot prefab 实例，Build 首场景） | `Assets/Scenes/Boot.scene` |
 | SampleScene | 引擎模板场景，已被 Boot 替代，**待删除**（Lobby/Game 待建） | `Assets/Scenes/SampleScene.scene` |
-| MainMenuPanel | 主菜单面板（开始游戏/一起玩/设置/退出游戏） | `Assets/_Project/UI/boot/MainMenuPanel.prefab` |
-| SettingsPanel | 设置面板（音量，默认隐藏，由主菜单按需实例化） | `Assets/_Project/UI/settings/SettingsPanel.prefab` |
-| BootSceneRoot | Boot 场景根管理器（Camera + EventSystem + 菜单引用） | `Assets/_Project/UI/boot/BootSceneRoot.prefab` |
+| MainMenuPanel | 主菜单面板（牢房背景+鎏金标题+五文字菜单+退出弹窗+toast） | `Assets/_Project/UI/boot/MainMenuPanel.prefab` |
+| menu_bg | 主菜单牢房背景图（AI 生成，2736×1536） | `Assets/_Project/UI/boot/menu_bg.png` |
+| title_logo | "坠塔"鎏金艺术字（AI 生成，透明底） | `Assets/_Project/UI/boot/title_logo.png` |
+| SettingsPanel | 设置面板（音量，默认隐藏，嵌套于主菜单 prefab 内） | `Assets/_Project/UI/settings/SettingsPanel.prefab` |
+| BootSceneRoot | Boot 场景根容器（Camera + EventSystem + 主菜单嵌套实例，无脚本） | `Assets/_Project/UI/boot/BootSceneRoot.prefab` |
 | （待建：事件房间、其余 UI 面板、玩家、怪物 prefab…） | | |
 
 ## 6. 第三方依赖

@@ -132,9 +132,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1545380769448309598, guid: 297c55267398cd946ba16a62b52e9e92, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 2643163101606190233, guid: 297c55267398cd946ba16a62b52e9e92, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4583778191870216387, guid: 297c55267398cd946ba16a62b52e9e92, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -70.550476
+      objectReference: {fileID: 0}
+    - target: {fileID: 4583778191870216387, guid: 297c55267398cd946ba16a62b52e9e92, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 288.2263
       objectReference: {fileID: 0}
     - target: {fileID: 5300051429940733006, guid: 297c55267398cd946ba16a62b52e9e92, type: 3}
       propertyPath: m_LocalPosition.x
