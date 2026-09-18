@@ -16,6 +16,7 @@ ignore.conf
 # ===== AI 工具本机状态（会话级，禁止提交；CODELY.md 与 .codelyignore 除外）=====
 .mimosa/
 .codely-cli/
+.codely/
 screenshots/
 
 # ===== IDE / 构建产物 =====
