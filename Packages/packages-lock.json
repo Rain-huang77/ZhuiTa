@@ -31,13 +31,6 @@
       },
       "hash": "76a5a7e54c24e8f428e43b5071892f60260beea2"
     },
-    "com.unity.collab-proxy": {
-      "version": "2.12.4",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {},
-      "url": "https://packages.tuanjie.cn"
-    },
     "com.unity.editorcoroutines": {
       "version": "1.0.1",
       "depth": 1,
