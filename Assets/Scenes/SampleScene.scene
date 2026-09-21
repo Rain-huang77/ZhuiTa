@@ -756,6 +756,7 @@ GameObject:
   - component: {fileID: 478191455}
   - component: {fileID: 478191457}
   - component: {fileID: 478191456}
+  - component: {fileID: 478191458}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Trigger
@@ -791,7 +792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de8c899fcff41f740a227b268222e58e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetScene: Assets/Scenes/SampleRoom.scene
+  _targetScene: Room
   _doorId: A
   _interactKey: 101
 --- !u!65 &478191457
@@ -815,6 +816,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 3, z: 2.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &478191458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478191454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f77f8c3e036230489af14ce31dab82e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetScene: Room
+  _doorId: A
 --- !u!1 &569320947
 GameObject:
   m_ObjectHideFlags: 0
@@ -826,6 +841,7 @@ GameObject:
   - component: {fileID: 569320948}
   - component: {fileID: 569320950}
   - component: {fileID: 569320949}
+  - component: {fileID: 569320951}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Trigger
@@ -861,7 +877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de8c899fcff41f740a227b268222e58e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetScene: Assets/Scenes/SampleRoom.scene
+  _targetScene: Room
   _doorId: B
   _interactKey: 101
 --- !u!65 &569320950
@@ -885,6 +901,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 3, z: 2.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &569320951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569320947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f77f8c3e036230489af14ce31dab82e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetScene: Room
+  _doorId: B
 --- !u!1001 &698638676
 PrefabInstance:
   m_ObjectHideFlags: 0
