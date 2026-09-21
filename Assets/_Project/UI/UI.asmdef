@@ -3,7 +3,8 @@
     "rootNamespace": "FallTower.UI",
     "references": [
         "UnityEngine.UI",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Gameplay"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

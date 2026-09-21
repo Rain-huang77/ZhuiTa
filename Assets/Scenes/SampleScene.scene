@@ -899,7 +899,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3075823855476686675, guid: f35fb91380c15f242b542eb5f326be4b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.1
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 3075823855476686675, guid: f35fb91380c15f242b542eb5f326be4b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8049,6 +8049,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5292456366243195289}
   - component: {fileID: 8995631229381496855}
+  - component: {fileID: 8995631229381496856}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: UI_Inventory
@@ -11812,6 +11813,19 @@ MonoBehaviour:
   _effectText: {fileID: 5338447646535033079}
   _useButton: {fileID: 3426902247241013310}
   _dropButton: {fileID: 5472685885825890676}
+--- !u!114 &8995631229381496856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5101748642667022212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0082f1d69b070140ad52c8aa48da48c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _panel: {fileID: 8995631229381496855}
 --- !u!222 &9080969649225849998
 CanvasRenderer:
   m_ObjectHideFlags: 0

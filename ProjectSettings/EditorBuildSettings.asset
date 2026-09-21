@@ -8,6 +8,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Boot.scene
     guid: 327742c2592cd4545a41d81d92ce8505
+  - enabled: 1
+    path: Assets/Scenes/Game.scene
+    guid: 15e6122be7fc3f842bb9be284c0801c3
   m_BuildProfiles: []
   m_configObjects: {}
   m_SlimFeaturesWeixinMiniGame:
