@@ -66,6 +66,9 @@ namespace FallTower.UI
         {
             // 撤销同一次点击里 MainMenuPanel.OnSettingsClicked 刚做的 Open()
             _settingsPanelRoot.SetActive(false);
+            // 旧面板 OnEnable 会用它自己滑条的位置覆盖 AudioListener.volume（冻结代码不可改），
+            // 这里以新滑块当前值压回，防止"再点设置音量被重置"
+            AudioListener.volume = _volumeSlider.value;
             StartGroupTransition(_group, _mainMenuGroup);
         }
 
@@ -88,6 +91,8 @@ namespace FallTower.UI
             // 全局音量（AudioListener.volume 覆盖 BGM 与后续所有 SFX）+ 本地持久化
             AudioListener.volume = value;
             PlayerPrefs.SetFloat(VolumePrefKey, value);
+            // 立即写盘：编辑器停止 Play 不会自动落盘，否则重启后恢复的是注册表旧值
+            PlayerPrefs.Save();
         }
 
         // 滑块滑出/滑回：从当前位置向目标位平移+渐变（与文字组过渡同款参数与缓动）

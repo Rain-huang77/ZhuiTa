@@ -17,6 +17,7 @@ ignore.conf
 .mimosa/
 .codely-cli/
 .codely/
+.codely.packages/
 screenshots/
 
 # ===== IDE / 构建产物 =====
