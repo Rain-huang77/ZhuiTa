@@ -14,6 +14,63 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Room.scene
     guid: 115eb0d8a7a974848987ce225976e328
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.scene
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/Floor2_SampleScene.scene
+    guid: 0883fb65dfb7ded4db989439222b43a8
+  - enabled: 1
+    path: Assets/Scenes/Floor2_Room.scene
+    guid: 965dc63bd84d61a4ab7102ec74c7655f
+  - enabled: 1
+    path: Assets/Scenes/Floor2_Game.scene
+    guid: f9f08f74cdee3b64fb5085fbc27d0471
+  - enabled: 1
+    path: Assets/Scenes/Floor3_SampleScene.scene
+    guid: ae7ec226a8337204daf868beb4001b3e
+  - enabled: 1
+    path: Assets/Scenes/Floor3_Room.scene
+    guid: 10ed401e4a0aa80428b445a2eb199a25
+  - enabled: 1
+    path: Assets/Scenes/Floor3_Game.scene
+    guid: 3f2cd651556928448b0b261410eef194
+  - enabled: 1
+    path: Assets/Scenes/Floor4_SampleScene.scene
+    guid: c7a2397fef38cfa49be8e520dcea51d0
+  - enabled: 1
+    path: Assets/Scenes/Floor4_Room.scene
+    guid: f00bbe41a356b5c44a19e6d178a1da7d
+  - enabled: 1
+    path: Assets/Scenes/Floor4_Game.scene
+    guid: 1f90ee0b35c86aa4ca48d42224dfb70d
+  - enabled: 1
+    path: Assets/Scenes/Floor5_SampleScene.scene
+    guid: c91fd628ba756d44180d259d50bc29aa
+  - enabled: 1
+    path: Assets/Scenes/Floor5_Room.scene
+    guid: 2351cf2e821003d46854cd83b5df8e17
+  - enabled: 1
+    path: Assets/Scenes/Floor5_Game.scene
+    guid: 6c341a98ef5d8a44c9920dabf18313e8
+  - enabled: 1
+    path: Assets/Scenes/Floor6_SampleScene.scene
+    guid: 448eba5d33ba7d144a75677bdf35d498
+  - enabled: 1
+    path: Assets/Scenes/Floor6_Room.scene
+    guid: 21cfcb2d0622a2145bf3fb52451c48d9
+  - enabled: 1
+    path: Assets/Scenes/Floor6_Game.scene
+    guid: 8e2d622d5a19e7645b914236caf58b07
+  - enabled: 1
+    path: Assets/Scenes/Floor7_SampleScene.scene
+    guid: b48401714ce3f72429727f022637d448
+  - enabled: 1
+    path: Assets/Scenes/Floor7_Room.scene
+    guid: 59cdd87e2b0a1c24ea820079155a975b
+  - enabled: 1
+    path: Assets/Scenes/Floor7_Game.scene
+    guid: fccd4f06fee54694dac58b98c7330d17
   m_BuildProfiles: []
   m_configObjects: {}
   m_SlimFeaturesWeixinMiniGame:
