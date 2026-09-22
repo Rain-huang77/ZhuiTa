@@ -2140,6 +2140,7 @@ GameObject:
   - component: {fileID: 1940257857}
   - component: {fileID: 1940257859}
   - component: {fileID: 1940257858}
+  - component: {fileID: 1940257860}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Trigger
@@ -2175,7 +2176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de8c899fcff41f740a227b268222e58e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetScene: Game
+  _targetScene: Floor2_Game
   _doorId: 
   _interactKey: 101
 --- !u!65 &1940257859
@@ -2199,6 +2200,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 3, z: 2.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1940257860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940257856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f77f8c3e036230489af14ce31dab82e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetScene: Floor2_Game
+  _doorId: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
