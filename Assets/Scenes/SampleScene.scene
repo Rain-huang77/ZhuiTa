@@ -981,10 +981,8 @@ MonoBehaviour:
   _capacity: 20
   _coins: 21
   _stacks:
-  - item: {fileID: 11400000, guid: 945358cfc8e6a5149804d1774ce0697d, type: 2}
-    count: 2
-  - item: {fileID: 11400000, guid: c55caccf6c0ea0a4688e4d0e970ac5c0, type: 2}
-    count: 1
+  - item: {fileID: 11400000, guid: d5bc306e8152e7a4583c6895b1f0e877, type: 2}
+    count: 3
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1236,7 +1234,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57d1b85b2bebd404c98113532eb5a83e, type: 2}
+  - {fileID: 2100000, guid: e509f74d1e399bb4780f2625c8bc8eb8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2418,7 +2416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb8b0129837cbec479dc5897b36843e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _item: {fileID: 11400000, guid: 3e07633e340f7024c91aa2e499f6342a, type: 2}
+  _item: {fileID: 11400000, guid: d5bc306e8152e7a4583c6895b1f0e877, type: 2}
   _count: 1
 --- !u!65 &1506632975
 BoxCollider:
@@ -2439,8 +2437,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.2, y: 2.2, z: 2.2}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 4, y: 3, z: 4}
+  m_Center: {x: 0, y: 0.85, z: 0}
 --- !u!1 &1532361182
 GameObject:
   m_ObjectHideFlags: 0
