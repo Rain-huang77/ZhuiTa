@@ -1,0 +1,20 @@
+{
+    "name": "Data.Editor",
+    "rootNamespace": "FallTower.Data.EditorTools",
+    "references": [
+        "Data",
+        "Gameplay",
+        "Inventory"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

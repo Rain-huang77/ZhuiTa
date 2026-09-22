@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 523089001f6dcea44aada6f9351f3c9f, type: 3}
+  m_Name: item_echo_potion
+  m_EditorClassIdentifier: 
+  _itemId: echo_potion
+  _displayName: "\u56DE\u54CD\u836F\u5242"
+  _category: 0
+  _rarity: 0
+  _description: "\u7070\u76D2\u5360\u4F4D\uFF1A\u56DE\u54CD\u80FD\u91CF\u6D53\u7F29\u800C\u6210\u7684\u836F\u5242\uFF0C\u6B63\u5F0F\u7248\u6548\u679C\u7531
+    Core \u89C4\u5219\u5F15\u64CE\u7ED3\u7B97\u3002"
+  _effectText: "\u6062\u590D\u5C11\u91CF\u751F\u547D\uFF08\u6548\u679C\u7CFB\u7EDF\u672A\u63A5\u5165\uFF0C\u5360\u4F4D\u6587\u6848\uFF09"
+  _maxStack: 5

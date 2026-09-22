@@ -47,11 +47,17 @@ namespace FallTower.Inventory
                 _stacks = _carryOver
                     .Select(s => new ItemStack { item = s.item, count = s.count })
                     .ToList();
-                _coins = _carryCoins;
-            }
+                    _coins = _carryCoins;
+                }
 
-            _latest = this;
-            Spawned?.Invoke(this);
+                // 数据自愈：场景序列化的演示数据或接力缓存可能残留指向已删除资产的堆（引用丢失 → item 为 null），
+                // 这种堆会击穿 Use/Drop/Refresh 里所有对 item 的解引用，必须在观察者接入（Spawned）前剔除。
+                int broken = _stacks.RemoveAll(s => s == null || s.item == null);
+                if (broken > 0)
+                    Debug.LogWarning($"[Inventory] 剔除 {broken} 条物品引用已丢失的无效堆（ItemDefinition 资产被删除，来源：场景数据或接力缓存）");
+
+                _latest = this;
+                Spawned?.Invoke(this);
         }
 
         private void OnDestroy()

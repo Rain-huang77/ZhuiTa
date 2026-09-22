@@ -41,7 +41,13 @@ namespace FallTower.Inventory
         // 拾取入口：按键路径与运行时验证共用同一通路，避免测试旁路真实代码
         public bool Interact()
         {
-            if (_inventory == null || _item == null) return false;
+            // 未配置物品是配置错误而非正常失败，静默返回会让「按 E 无反应」无从排查
+            if (_item == null)
+            {
+                Debug.LogWarning($"[Inventory] 拾取块 {gameObject.name} 未配置物品（ItemDefinition 引用丢失），按 E 无效");
+                return false;
+            }
+            if (_inventory == null) return false;
             if (!_inventory.AddItem(_item, _count))
             {
                 Debug.Log("[Inventory] 背包已满，拾取失败");

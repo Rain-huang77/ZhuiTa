@@ -1,7 +1,10 @@
 {
     "name": "Gameplay",
     "rootNamespace": "FallTower.Gameplay",
-    "references": [],
+    "references": [
+        "Core",
+        "Data"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
