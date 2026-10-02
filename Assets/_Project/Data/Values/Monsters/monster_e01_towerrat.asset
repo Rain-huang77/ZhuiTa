@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1de1bb59c7ce440aabef683cbf6c8e, type: 3}
+  m_Name: monster_e01_towerrat
+  m_EditorClassIdentifier: 
+  _monsterId: E01
+  _displayName: "\u5854\u9F20"
+  _traitNote: "\u6210\u7FA4\uFF1A\u6BCF\u591A 1 \u53EA\u540C\u6392\u5854\u9F20\uFF0C\u5168\u4F53\u5854\u9F20\u5148\u624B
+    +1\uFF08\u5B9E\u65F6\u951A\u70B9\uFF1A\u90BB\u4F34\u6BCF\u53EA\u653B\u51FB\u95F4\u9694
+    \u221210%\uFF09\u3002\u5854\u91CC\u552F\u4E00\u81EA\u7136\u7E41\u6B96\u7684\u4E1C\u897F\uFF0C\u8FDE\u5854\u90FD\u61D2\u5F97\u7BA1\u3002"
+  _category: 0
+  _tier: 1
+  _maxHp: 5
+  _strength: 0
+  _spirit: 0
+  _damageType: 0
+  _damageAmount: 2
+  _initiative: 5
+  _moveSpeed: 2.2
+  _senseRadius: 7
+  _attackRange: 1.5
+  _attackCooldown: 1.2
+  _traits: 1
+  _traitRadius: 6
+  _swarmCooldownReductionPercent: 10
+  _flatPhysicalReduction: 0
+  _firstHitPhysicalReduction: 0
+  _negateFirstSpiritualHit: 0
+  _packBondBonusDamage: 0
+  _enrageHealthPercent: 0
+  _enrageBonusDamage: 0
+  _deathBurstDamage: 0
+  _deathBurstRadius: 25
+  _deathSplitCount: 0
+  _allyHealEveryNAttacks: 0
+  _allyHealAmount: 0
+  _aoeEveryNAttacks: 0
+  _aoeDamage: 0
+  _armorHitsPerLayer: 0
+  _armorMaxLayers: 0
+  _lastStandHp: 0
+  _allyGuardReduction: 0
+  _secondaryEveryNAttacks: 0
+  _secondaryDamageType: 1
+  _secondaryDamageAmount: 0
+  _coinDropMin: 1
+  _coinDropMax: 2

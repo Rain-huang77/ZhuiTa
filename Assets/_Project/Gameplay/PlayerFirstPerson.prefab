@@ -2553,6 +2553,8 @@ GameObject:
   - component: {fileID: 1922177413946513340}
   - component: {fileID: 1681581360339008344}
   - component: {fileID: 6142041326080236551}
+  - component: {fileID: 7486867531948244586}
+  - component: {fileID: 2128597174297803720}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: PlayerFirstPerson
@@ -2698,6 +2700,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _bodyAnimator: {fileID: 4889404107454532611}
   _airborneDelay: 0.08
+--- !u!114 &7486867531948244586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853814070144951722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a42bc4adb47e7204ebb2f023a55da136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rules: {fileID: 11400000, guid: 00c2a4651c1989a439d6870335a63030, type: 2}
+--- !u!114 &2128597174297803720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853814070144951722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4792b0bfb8a2e842898dcad2d502f65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4870913148334972950
 GameObject:
   m_ObjectHideFlags: 0

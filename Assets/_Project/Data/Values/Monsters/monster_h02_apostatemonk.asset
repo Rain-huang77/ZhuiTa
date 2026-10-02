@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1de1bb59c7ce440aabef683cbf6c8e, type: 3}
+  m_Name: monster_h02_apostatemonk
+  m_EditorClassIdentifier: 
+  _monsterId: H02
+  _displayName: "\u53DB\u9003\u4FEE\u58EB"
+  _traitNote: "\u7977\u8A00\uFF1A\u6BCF 3 \u56DE\u5408\u4E3A\u5176\u4ED6\u654C\u4EBA\u56DE\u590D
+    2 \u70B9\u751F\u547D\uFF08\u5B9E\u65F6\u951A\u70B9\uFF1A\u6BCF\u7B2C 3 \u6B21\u653B\u51FB\u4E3A
+    8 \u7C73\u5185\u540C\u4F34\u56DE\u8840 2\uFF09\u300250% \u6389\u843D\u4F4E\u8BED\u9762\u5177\uFF08\u6389\u843D\u8868\u5F85\u63A5\u5165\uFF09\u3002\u4ED6\u80CC\u53DB\u7684\u4E0D\u662F\u4FE1\u4EF0\uFF0C\u662F\u4FE1\u4EF0\u6CA1\u80FD\u6551\u4E0B\u7684\u4EBA\u3002"
+  _category: 2
+  _tier: 1
+  _maxHp: 54
+  _strength: 2
+  _spirit: 8
+  _damageType: 1
+  _damageAmount: 2
+  _initiative: 4
+  _moveSpeed: 2.2
+  _senseRadius: 11
+  _attackRange: 1.9
+  _attackCooldown: 1.5
+  _traits: 128
+  _traitRadius: 8
+  _swarmCooldownReductionPercent: 0
+  _flatPhysicalReduction: 0
+  _firstHitPhysicalReduction: 0
+  _negateFirstSpiritualHit: 0
+  _packBondBonusDamage: 0
+  _enrageHealthPercent: 0
+  _enrageBonusDamage: 0
+  _deathBurstDamage: 0
+  _deathBurstRadius: 25
+  _deathSplitCount: 0
+  _allyHealEveryNAttacks: 3
+  _allyHealAmount: 2
+  _aoeEveryNAttacks: 0
+  _aoeDamage: 0
+  _armorHitsPerLayer: 0
+  _armorMaxLayers: 0
+  _lastStandHp: 0
+  _allyGuardReduction: 0
+  _secondaryEveryNAttacks: 0
+  _secondaryDamageType: 1
+  _secondaryDamageAmount: 0
+  _coinDropMin: 3
+  _coinDropMax: 5
