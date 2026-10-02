@@ -879,6 +879,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _initialDurationSeconds: 300
   _startImmediately: 1
+  _countdownFont: {fileID: 12800000, guid: 2234499e3f494c6498bb0d983f526da8, type: 3}
+  ColorChangeThresholdSeconds: 300
+  NormalColor: {r: 1, g: 1, b: 1, a: 1}
+  ThresholdColor: {r: 1, g: 0, b: 0, a: 1}
+  CriticalBlinkFrequency: 1
 --- !u!4 &1726307434
 Transform:
   m_ObjectHideFlags: 0
