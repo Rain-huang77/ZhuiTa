@@ -71,6 +71,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Floor7_Game.scene
     guid: fccd4f06fee54694dac58b98c7330d17
+  - enabled: 1
+    path: Assets/Scenes/Lobby.scene
+    guid: 8e59089230f8c414196e60ff44fff763
   m_BuildProfiles: []
   m_configObjects: {}
   m_SlimFeaturesWeixinMiniGame:

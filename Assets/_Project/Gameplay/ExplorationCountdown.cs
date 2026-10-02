@@ -8,6 +8,7 @@ namespace FallTower.Gameplay
     {
         private const float DefaultDurationSeconds = 300f;
         private const string ExplorationScene = "Room";
+        private const string GameScene = "Game";
         private const string RoomSuffix = "_Room";
         private const string GameSuffix = "_Game";
 
@@ -60,6 +61,7 @@ namespace FallTower.Gameplay
         private static bool IsExplorationScene(string sceneName)
         {
             return string.Equals(sceneName, ExplorationScene, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(sceneName, GameScene, StringComparison.OrdinalIgnoreCase)
                 || sceneName.EndsWith(RoomSuffix, StringComparison.OrdinalIgnoreCase)
                 || sceneName.EndsWith(GameSuffix, StringComparison.OrdinalIgnoreCase);
         }
@@ -99,7 +101,8 @@ namespace FallTower.Gameplay
 
         private void OnGUI()
         {
-            if (!_hasStarted) return;
+            // 倒计时只在对局内探索场景显示：主菜单（Boot）和支线（SampleScene 系）不出现，开始游戏进入 Game/Room 后才出现
+            if (!_hasStarted || !IsExplorationScene(SceneManager.GetActiveScene().name)) return;
             const string label = "塌陷倒計時";
 
             if (_style == null)

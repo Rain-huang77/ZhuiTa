@@ -1,0 +1,172 @@
+{
+  "prisoners": [
+    {
+      "job": "作家",
+      "name": "温砚秋",
+      "crime": "改写证词保护资助人，使无辜排字工获罪",
+      "accessory": "book",
+      "bodyColor": "#4A5275",
+      "accentColor": "#C9B458",
+      "power": 4,
+      "agility": 5,
+      "intellect": 14,
+      "spirit": 13
+    },
+    {
+      "job": "工匠",
+      "name": "陆柳",
+      "crime": "使用缺陷支撑件，塌桥后嫁祸学徒",
+      "accessory": "hammer",
+      "bodyColor": "#8A6A4F",
+      "accentColor": "#9AA0A8",
+      "power": 14,
+      "agility": 9,
+      "intellect": 6,
+      "spirit": 7
+    },
+    {
+      "job": "猎人",
+      "name": "岑隼",
+      "crime": "为赏金向军队指出难民营位置",
+      "accessory": "bow",
+      "bodyColor": "#4F5D46",
+      "accentColor": "#C4A35A",
+      "power": 9,
+      "agility": 14,
+      "intellect": 4,
+      "spirit": 9
+    },
+    {
+      "job": "商人",
+      "name": "潘伯衡",
+      "crime": "疫情期间囤药抬价，穷人无药可用",
+      "accessory": "tophat",
+      "bodyColor": "#6B4A57",
+      "accentColor": "#D4AF37",
+      "power": 6,
+      "agility": 8,
+      "intellect": 12,
+      "spirit": 10
+    },
+    {
+      "job": "学生",
+      "name": "顾小满",
+      "crime": "抄走密封名单，泄露后导致同学被捕",
+      "accessory": "backpack",
+      "bodyColor": "#46627E",
+      "accentColor": "#E8E3D5",
+      "power": 4,
+      "agility": 10,
+      "intellect": 13,
+      "spirit": 9
+    },
+    {
+      "job": "护士",
+      "name": "白苏",
+      "crime": "扣下药物并伪造病人死亡时间",
+      "accessory": "nursecap",
+      "bodyColor": "#D9D9DE",
+      "accentColor": "#C4524A",
+      "power": 5,
+      "agility": 8,
+      "intellect": 9,
+      "spirit": 14
+    },
+    {
+      "job": "药剂师",
+      "name": "闻九",
+      "crime": "出售稀释解毒剂，把真药留给高价买家",
+      "accessory": "vial",
+      "bodyColor": "#3E6B62",
+      "accentColor": "#8FD3A8",
+      "power": 4,
+      "agility": 7,
+      "intellect": 12,
+      "spirit": 13
+    },
+    {
+      "job": "探险家",
+      "name": "傅长风",
+      "crime": "放弃受伤同伴并改写探险日志",
+      "accessory": "pack",
+      "bodyColor": "#7A6F4E",
+      "accentColor": "#B0894C",
+      "power": 10,
+      "agility": 12,
+      "intellect": 6,
+      "spirit": 8
+    },
+    {
+      "job": "运动员",
+      "name": "秦驰",
+      "crime": "故意撞伤对手，让队友代为受罚",
+      "accessory": "ball",
+      "bodyColor": "#A04A3F",
+      "accentColor": "#E0E0E0",
+      "power": 13,
+      "agility": 12,
+      "intellect": 5,
+      "spirit": 6
+    },
+    {
+      "job": "神秘学家",
+      "name": "邵无咎",
+      "crime": "用学徒作为仪式锚点，自己活着离开",
+      "accessory": "hood",
+      "bodyColor": "#3B3350",
+      "accentColor": "#7A5FB5",
+      "power": 3,
+      "agility": 6,
+      "intellect": 13,
+      "spirit": 14
+    },
+    {
+      "job": "神职人员",
+      "name": "安凛",
+      "crime": "得知屠杀将至，却以守密为由不公开警告",
+      "accessory": "cross",
+      "bodyColor": "#C9C4B4",
+      "accentColor": "#7A7361",
+      "power": 4,
+      "agility": 5,
+      "intellect": 9,
+      "spirit": 18
+    },
+    {
+      "job": "侦探",
+      "name": "霍延",
+      "crime": "伪造证据定罪，牵连无辜书办自尽",
+      "accessory": "fedora",
+      "bodyColor": "#4E5058",
+      "accentColor": "#B8BCC8",
+      "power": 5,
+      "agility": 11,
+      "intellect": 14,
+      "spirit": 6
+    },
+    {
+      "job": "小偷",
+      "name": "阿七",
+      "crime": "偷走避难所钥匙救弟弟，将其他人困在火场",
+      "accessory": "mask",
+      "bodyColor": "#3A3F49",
+      "accentColor": "#6FA3A0",
+      "power": 6,
+      "agility": 15,
+      "intellect": 7,
+      "spirit": 8
+    },
+    {
+      "job": "士兵",
+      "name": "韩铮",
+      "crime": "在命令到达前关城门，并篡改关门时间",
+      "accessory": "helmet",
+      "bodyColor": "#55603F",
+      "accentColor": "#9AA487",
+      "power": 15,
+      "agility": 9,
+      "intellect": 4,
+      "spirit": 8
+    }
+  ]
+}
