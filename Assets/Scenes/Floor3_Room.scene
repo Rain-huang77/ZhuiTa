@@ -2176,7 +2176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de8c899fcff41f740a227b268222e58e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetScene: Floor4_Game
+  _targetScene: Floor3_SampleScene
   _doorId: 
   _interactKey: 101
 --- !u!65 &1940257859

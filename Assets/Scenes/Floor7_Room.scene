@@ -2212,7 +2212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f77f8c3e036230489af14ce31dab82e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetScene: Floor7_SampleScene
+  _targetScene: ESCAPE
   _doorId: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

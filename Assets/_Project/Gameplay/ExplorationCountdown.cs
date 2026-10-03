@@ -9,7 +9,6 @@ namespace FallTower.Gameplay
         private const float DefaultDurationSeconds = 300f;
         private const string ExplorationScene = "Room";
         private const string RoomSuffix = "_Room";
-        private const string GameSuffix = "_Game";
 
         [Header("倒计时配置")]
         [SerializeField] private float _initialDurationSeconds = DefaultDurationSeconds;
@@ -60,8 +59,7 @@ namespace FallTower.Gameplay
         private static bool IsExplorationScene(string sceneName)
         {
             return string.Equals(sceneName, ExplorationScene, StringComparison.OrdinalIgnoreCase)
-                || sceneName.EndsWith(RoomSuffix, StringComparison.OrdinalIgnoreCase)
-                || sceneName.EndsWith(GameSuffix, StringComparison.OrdinalIgnoreCase);
+                || sceneName.EndsWith(RoomSuffix, StringComparison.OrdinalIgnoreCase);
         }
 
         private void Awake()

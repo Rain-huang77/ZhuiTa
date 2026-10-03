@@ -46,3 +46,4 @@ Thumbs.db
 desktop.ini
 
 # 注意：ProjectSettings/ 与 Packages/ 必须提交（含 ProjectVersion.txt，用于锁定编辑器版本）
+Assets/_Project/Gameplay/Gameplay.asmdef
