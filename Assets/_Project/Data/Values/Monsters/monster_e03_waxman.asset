@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1de1bb59c7ce440aabef683cbf6c8e, type: 3}
+  m_Name: monster_e03_waxman
+  m_EditorClassIdentifier: 
+  _monsterId: E03
+  _displayName: "\u8721\u4EBA"
+  _traitNote: "\u8721\u58F3\uFF1A\u9996\u6B21\u53D7\u5230\u7684\u7269\u7406\u4F24\u5BB3
+    \u22121\uFF1B\u6B7B\u4EA1\u878D\u8721\uFF0C\u8BE5\u683C\u654C\u4EBA\u5148\u624B
+    \u22121\uFF08\u878D\u8721\u4E3A\u56DE\u5408\u5236\u533A\u57DF\u6548\u679C\uFF0C\u5F85\u6218\u6597\u7CFB\u7EDF\uFF09\u3002\u5B83\u4EEC\u4FDD\u6301\u7740\u4E00\u4E2A\u7948\u7977\u7684\u59FF\u52BF\uFF0C\u6C38\u8FDC\u3002"
+  _category: 0
+  _tier: 1
+  _maxHp: 6
+  _strength: 0
+  _spirit: 0
+  _damageType: 0
+  _damageAmount: 2
+  _initiative: 4
+  _moveSpeed: 1.8
+  _senseRadius: 6
+  _attackRange: 1.5
+  _attackCooldown: 1.3
+  _traits: 4
+  _traitRadius: 4
+  _swarmCooldownReductionPercent: 0
+  _flatPhysicalReduction: 0
+  _firstHitPhysicalReduction: 1
+  _negateFirstSpiritualHit: 0
+  _packBondBonusDamage: 0
+  _enrageHealthPercent: 0
+  _enrageBonusDamage: 0
+  _deathBurstDamage: 0
+  _deathBurstRadius: 25
+  _deathSplitCount: 0
+  _allyHealEveryNAttacks: 0
+  _allyHealAmount: 0
+  _aoeEveryNAttacks: 0
+  _aoeDamage: 0
+  _armorHitsPerLayer: 0
+  _armorMaxLayers: 0
+  _lastStandHp: 0
+  _allyGuardReduction: 0
+  _secondaryEveryNAttacks: 0
+  _secondaryDamageType: 1
+  _secondaryDamageAmount: 0
+  _coinDropMin: 1
+  _coinDropMax: 2

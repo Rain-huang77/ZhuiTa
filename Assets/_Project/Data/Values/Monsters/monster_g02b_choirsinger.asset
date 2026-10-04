@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1de1bb59c7ce440aabef683cbf6c8e, type: 3}
+  m_Name: monster_g02b_choirsinger
+  m_EditorClassIdentifier: 
+  _monsterId: G02B
+  _displayName: "\u65E0\u58F0\u5531\u8BD7\u73ED\xB7\u6B4C\u8005"
+  _traitNote: "\u5408\u5531\u6210\u5458\uFF08\u6BCF\u961F\u914D 2 \u540D\uFF09\uFF1A\u4E0E\u9886\u5531\u540C\u573A\u89E6\u53D1\u5408\u5531\u7CBE\u795E
+    2\uFF08\u56DE\u5408\u5236\u534F\u540C\uFF0C\u5F85\u6218\u6597\u7CFB\u7EDF\uFF09\u3002"
+  _category: 1
+  _tier: 2
+  _maxHp: 36
+  _strength: 1
+  _spirit: 6
+  _damageType: 1
+  _damageAmount: 1
+  _initiative: 5
+  _moveSpeed: 2
+  _senseRadius: 9
+  _attackRange: 1.7
+  _attackCooldown: 1.2
+  _traits: 0
+  _traitRadius: 4
+  _swarmCooldownReductionPercent: 0
+  _flatPhysicalReduction: 0
+  _firstHitPhysicalReduction: 0
+  _negateFirstSpiritualHit: 0
+  _packBondBonusDamage: 0
+  _enrageHealthPercent: 0
+  _enrageBonusDamage: 0
+  _deathBurstDamage: 0
+  _deathBurstRadius: 25
+  _deathSplitCount: 0
+  _allyHealEveryNAttacks: 0
+  _allyHealAmount: 0
+  _aoeEveryNAttacks: 0
+  _aoeDamage: 0
+  _armorHitsPerLayer: 0
+  _armorMaxLayers: 0
+  _lastStandHp: 0
+  _allyGuardReduction: 0
+  _secondaryEveryNAttacks: 0
+  _secondaryDamageType: 1
+  _secondaryDamageAmount: 0
+  _coinDropMin: 2
+  _coinDropMax: 3

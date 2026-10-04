@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c83dfba94340e408fe3d5f539a279b, type: 3}
+  m_Name: attribute_rules
+  m_EditorClassIdentifier: 
+  _restPointsPerLayer: 1
+  _salvePointsPerUse: 2
+  _echoSpringPoints: 2
+  _echoSpringLimitPerMatch: 2
+  _globalRecoveryCap: 17
+  _totalPoints: 36
+  _singleAttrMax: 12
+  _defaultStrength: 9
+  _defaultAgility: 9
+  _defaultWit: 9
+  _defaultSanity: 9
