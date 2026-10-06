@@ -880,7 +880,11 @@ MonoBehaviour:
   _initialDurationSeconds: 300
   _startImmediately: 1
   _countdownFont: {fileID: 12800000, guid: 2234499e3f494c6498bb0d983f526da8, type: 3}
-  ColorChangeThresholdSeconds: 300
+  CountdownText: {fileID: 0}
+  CountdownTMPFont: {fileID: 0}
+  ShowWhenPaused: 1
+  ShowInBoot: 0
+  ColorChangeThresholdSeconds: 30
   NormalColor: {r: 1, g: 1, b: 1, a: 1}
   ThresholdColor: {r: 1, g: 0, b: 0, a: 1}
   CriticalBlinkFrequency: 1
@@ -933,7 +937,7 @@ MonoBehaviour:
   fadeInDuration: 0.8
   titleHoldDuration: 0.35
   blackoutColor: {r: 0, g: 0, b: 0, a: 1}
-  escapeMessage: 逃离深塔
+  escapeMessage: "\u9003\u79BB\u6DF1\u5854"
   useSceneLabel: 1
   titleOverride: 
   countdownFont: {fileID: 0}

@@ -9,12 +9,14 @@ namespace FallTower.Gameplay
         [SerializeField] private string _targetScene = "Game";
         [SerializeField] private string _doorId = "";
         [SerializeField] private KeyCode _interactKey = KeyCode.E;
+        [Tooltip("同一门上同时存在 SceneZoneEntry 时，仅允许从门内侧离开。")]
+        [SerializeField] private bool _onlyFromPositiveLocalZ = true;
 
         private bool _playerInside;
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other is CharacterController) _playerInside = true;
+            if (other is CharacterController && IsAllowedSide(other)) _playerInside = true;
         }
 
         private void OnTriggerExit(Collider other)
@@ -31,6 +33,12 @@ namespace FallTower.Gameplay
         public void Interact()
         {
             SceneTransition.LeaveThrough(_targetScene, _doorId);
+        }
+
+        private bool IsAllowedSide(Collider other)
+        {
+            if (!_onlyFromPositiveLocalZ) return true;
+            return transform.InverseTransformPoint(other.bounds.center).z >= 0f;
         }
     }
 }

@@ -101,7 +101,7 @@ namespace FallTower.Gameplay
                 rect.offsetMin = Vector2.zero;
                 rect.offsetMax = Vector2.zero;
                 blackout = imageObject.GetComponent<Image>();
-                blackout.raycastTarget = true;
+                blackout.raycastTarget = false;
             }
 
             if (titleText == null)
@@ -117,6 +117,7 @@ namespace FallTower.Gameplay
                 titleText.alignment = TextAlignmentOptions.Center;
                 titleText.fontSize = titleFontSize;
             }
+            titleText.raycastTarget = false;
 
             ApplyTextStyle();
             ShowMessage(GetDisplayLabel(SceneManager.GetActiveScene().name));
@@ -182,6 +183,7 @@ namespace FallTower.Gameplay
                 var color = blackoutColor;
                 color.a = alpha;
                 blackout.color = color;
+                blackout.raycastTarget = alpha > 0.001f;
             }
             if (titleText != null)
             {

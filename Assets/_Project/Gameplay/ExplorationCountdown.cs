@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,7 +9,6 @@ namespace FallTower.Gameplay
     {
         private const float DefaultDurationSeconds = 300f;
         private const string ExplorationScene = "Room";
-        private const string GameScene = "Game";
         private const string RoomSuffix = "_Room";
 
         [Header("倒计时配置")]
@@ -16,11 +16,20 @@ namespace FallTower.Gameplay
         [SerializeField] private bool _startImmediately = true;
         [SerializeField] private Font _countdownFont;
 
+        [Header("TMP 显示（可在 Hierarchy 中绑定）")]
+        public TMP_Text CountdownText;
+        public TMP_FontAsset CountdownTMPFont;
+        [Tooltip("暂停场景（Boot/大厅）是否显示倒计时；取消勾选可隐藏，不影响暂停状态。")]
+        public bool ShowWhenPaused = true;
+        [Tooltip("Boot 主菜单是否显示倒计时；默认关闭。")]
+        public bool ShowInBoot = false;
+
         [Header("倒计时颜色阈值")]
-        public float ColorChangeThresholdSeconds = 300f;
+        public float ColorChangeThresholdSeconds = 30f;
         public Color NormalColor = Color.white;
         public Color ThresholdColor = Color.red;
         [Min(0.01f)] public float CriticalBlinkFrequency = 2f;
+        [Min(1f)] public float CountdownFontSize = 28f;
 
         private float _remainingSeconds;
         private bool _isPaused;
@@ -47,6 +56,7 @@ namespace FallTower.Gameplay
         {
             EnsureInstance();
             _instance._isPaused = !IsExplorationScene(scene.name);
+            if (IsExplorationScene(scene.name)) _instance.ResumeCountdown();
         }
 
         private static void EnsureInstance()
@@ -60,9 +70,7 @@ namespace FallTower.Gameplay
         private static bool IsExplorationScene(string sceneName)
         {
             return string.Equals(sceneName, ExplorationScene, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(sceneName, GameScene, StringComparison.OrdinalIgnoreCase)
-                || sceneName.EndsWith(RoomSuffix, StringComparison.OrdinalIgnoreCase)
-                || sceneName.EndsWith(GameSuffix, StringComparison.OrdinalIgnoreCase);
+                || sceneName.EndsWith(RoomSuffix, StringComparison.OrdinalIgnoreCase);
         }
 
         private void Awake()
@@ -70,7 +78,15 @@ namespace FallTower.Gameplay
             if (_instance != null && _instance != this)
             {
                 _instance.ApplySceneSettings(this);
-                Destroy(gameObject);
+                // Scene instances only provide Inspector configuration. The persistent
+                // instance is the sole timer/drawing owner.
+                // 只销毁组件本身：宿主 SceneUIRoot 还挂着房间标签与下一层 Door_NextLevel，
+                // 整物销毁会把它们一并删掉；顺带把本场景 CountdownLabel 接给常驻实例，
+                // 运行时 TMP 显示路径才有文本引用（EnsureSceneWidgets 仅在编辑期绑定）。
+                var label = transform.Find("CountdownCanvas/CountdownLabel");
+                if (label != null) _instance.CountdownText = label.GetComponent<TMP_Text>();
+                enabled = false;
+                Destroy(this);
                 return;
             }
             _instance = this;
@@ -92,16 +108,20 @@ namespace FallTower.Gameplay
 
         private void Update()
         {
-            if (!_hasStarted || _isPaused || _remainingSeconds <= 0f) return;
-            _remainingSeconds = Mathf.Max(0f, _remainingSeconds - Time.unscaledDeltaTime);
-            Changed?.Invoke(_remainingSeconds);
-            if (_remainingSeconds <= 0f) Expired?.Invoke();
+            if (!_hasStarted || (!ShowInCurrentScene() && CountdownText == null)) return;
+            if (!_isPaused && _remainingSeconds > 0f)
+            {
+                _remainingSeconds = Mathf.Max(0f, _remainingSeconds - Time.unscaledDeltaTime);
+                Changed?.Invoke(_remainingSeconds);
+                if (_remainingSeconds <= 0f) Expired?.Invoke();
+            }
+            RefreshTMPText();
         }
 
         private void OnGUI()
         {
-            // 倒计时只在对局内探索场景显示：主菜单（Boot）和支线（SampleScene 系）不出现，开始游戏进入 Game/Room 后才出现
-            if (!_hasStarted || !IsExplorationScene(SceneManager.GetActiveScene().name)) return;
+            if (CountdownText != null || HasSceneCountdownText()) return;
+            if (!_hasStarted || !ShowInCurrentScene()) return;
             const string label = "塌陷倒計時";
 
             if (_style == null)
@@ -109,7 +129,7 @@ namespace FallTower.Gameplay
                 _style = new GUIStyle(GUI.skin.label)
                 {
                     alignment = TextAnchor.UpperCenter,
-                    fontSize = 24,
+                    fontSize = Mathf.RoundToInt(CountdownFontSize),
                     fontStyle = FontStyle.Bold,
                     wordWrap = false,
                     clipping = TextClipping.Clip,
@@ -139,13 +159,54 @@ namespace FallTower.Gameplay
                 string.Format("{0} {1:00}:{2:00}{3}", label, totalSeconds / 60, totalSeconds % 60, state), _style);
         }
 
+        private static bool HasSceneCountdownText()
+        {
+            var scene = SceneManager.GetActiveScene();
+            foreach (var text in Resources.FindObjectsOfTypeAll<TMP_Text>())
+            {
+                if (text != null && text.gameObject.scene == scene &&
+                    text.gameObject.name == "CountdownLabel") return true;
+            }
+            return false;
+        }
+
+        private void RefreshTMPText()
+        {
+            if (CountdownText == null) return;
+            if (CountdownTMPFont != null) CountdownText.font = CountdownTMPFont;
+            int totalSeconds = Mathf.CeilToInt(_remainingSeconds);
+            CountdownText.text = string.Format("塌陷倒計時 {0:00}:{1:00}", totalSeconds / 60, totalSeconds % 60);
+            CountdownText.fontSize = CountdownFontSize;
+            bool isCritical = _remainingSeconds <= ColorChangeThresholdSeconds;
+            Color color = isCritical ? ThresholdColor : NormalColor;
+            if (isCritical)
+            {
+                float blink = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * CriticalBlinkFrequency * Mathf.PI * 2f);
+                color.a *= Mathf.Lerp(0.35f, 1f, blink);
+            }
+            CountdownText.color = color;
+            CountdownText.gameObject.SetActive(_hasStarted && ShowInCurrentScene());
+        }
+
+        private bool ShowInCurrentScene()
+        {
+            string sceneName = SceneManager.GetActiveScene().name;
+            if (string.Equals(sceneName, "Boot", StringComparison.OrdinalIgnoreCase)) return ShowInBoot;
+            return !IsPaused || ShowWhenPaused;
+        }
+
         private void ApplySceneSettings(ExplorationCountdown source)
         {
             if (source._countdownFont != null) _countdownFont = source._countdownFont;
+            if (source.CountdownTMPFont != null) CountdownTMPFont = source.CountdownTMPFont;
+            if (source.CountdownText != null) CountdownText = source.CountdownText;
+            ShowWhenPaused = source.ShowWhenPaused;
+            ShowInBoot = source.ShowInBoot;
             ColorChangeThresholdSeconds = Mathf.Max(0f, source.ColorChangeThresholdSeconds);
             NormalColor = source.NormalColor;
             ThresholdColor = source.ThresholdColor;
             CriticalBlinkFrequency = Mathf.Max(0.01f, source.CriticalBlinkFrequency);
+            CountdownFontSize = Mathf.Max(1f, source.CountdownFontSize);
         }
 
         public void StartCountdown(float initialDurationSeconds = -1f)
