@@ -23,6 +23,8 @@ namespace FallTower.Gameplay
         public bool ShowWhenPaused = true;
         [Tooltip("Boot 主菜单是否显示倒计时；默认关闭。")]
         public bool ShowInBoot = false;
+        [Tooltip("人物选择大厅（Lobby）是否显示倒计时；默认关闭。")]
+        public bool ShowInLobby = false;
 
         [Header("倒计时颜色阈值")]
         public float ColorChangeThresholdSeconds = 30f;
@@ -192,6 +194,7 @@ namespace FallTower.Gameplay
         {
             string sceneName = SceneManager.GetActiveScene().name;
             if (string.Equals(sceneName, "Boot", StringComparison.OrdinalIgnoreCase)) return ShowInBoot;
+            if (string.Equals(sceneName, "Lobby", StringComparison.OrdinalIgnoreCase)) return ShowInLobby;
             return !IsPaused || ShowWhenPaused;
         }
 
@@ -202,6 +205,7 @@ namespace FallTower.Gameplay
             if (source.CountdownText != null) CountdownText = source.CountdownText;
             ShowWhenPaused = source.ShowWhenPaused;
             ShowInBoot = source.ShowInBoot;
+            ShowInLobby = source.ShowInLobby;
             ColorChangeThresholdSeconds = Mathf.Max(0f, source.ColorChangeThresholdSeconds);
             NormalColor = source.NormalColor;
             ThresholdColor = source.ThresholdColor;
