@@ -1,0 +1,19 @@
+{
+    "name": "Gameplay",
+    "rootNamespace": "FallTower.Gameplay",
+    "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Core",
+        "Data"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
