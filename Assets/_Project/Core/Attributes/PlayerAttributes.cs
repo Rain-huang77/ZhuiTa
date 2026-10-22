@@ -1,8 +1,9 @@
 using System;
+using System.Collections.Generic;
 
 namespace FallTower.Core
 {
-    // 四属性状态机（V2.0 §4.1/§5.1/§12.2）：受伤分配、三条恢复通道、弱化与死亡判定。
+    // 四属性状态机（V2.0(3) §4.1/§5.1/§12.1/§12.4/§7.7.1）：受伤分配、恢复通道、护盾账户、域内重分配、弱化与死亡判定。
     // 纯 C# 规则引擎（DEVELOPMENT §1）：不继承 MonoBehaviour、不引用 UnityEngine，
     // 所有数值经 AttributeRules 注入，事件用 System.Action 对外广播。
     //
@@ -20,7 +21,9 @@ namespace FallTower.Core
         private readonly int[] _current;
         private readonly RecoveryBudget _budget;
         private int _springsUsed;
-        private bool _restUsedThisLayer;
+        private int _restUsesThisLayer;
+        private readonly List<int> _shieldCharges = new List<int>();
+        private readonly RecoveryBudget _shieldBudget;
 
         public event Action<DamageResult> Damaged;
         public event Action<RecoveryResult> Recovered;
@@ -42,6 +45,7 @@ namespace FallTower.Core
                 _current[i] = rules.DefaultProfile[i];
             }
             _budget = new RecoveryBudget(rules.GlobalRecoveryCap);
+            _shieldBudget = new RecoveryBudget(rules.ShieldCap);
         }
 
         // —— 查询 ——
@@ -59,7 +63,10 @@ namespace FallTower.Core
         // 死亡判定（§4.1）：同一域两项同时归零
         public bool IsDead => BodyPool == 0 || MindPool == 0;
 
-        public bool CanRestThisLayer => !_restUsedThisLayer;
+        public int RestUsesRemainingThisLayer => _rules.RestUsesPerLayer - _restUsesThisLayer;
+        public int ShieldPool { get { int sum = 0; for (int i = 0; i < _shieldCharges.Count; i++) sum += _shieldCharges[i]; return sum; } }
+        public int ShieldAccountUsed => _shieldBudget.Used;
+        public int ShieldAccountRemaining => _shieldBudget.Remaining;
         public int EchoSpringsRemaining => _rules.EchoSpringLimitPerMatch - _springsUsed;
         public int EchoSpringsUsed => _springsUsed; // 供跨场景接力读取（PlayerAttributesBody）
 
@@ -72,7 +79,7 @@ namespace FallTower.Core
 
         // —— 受伤 ——
 
-        public DamageResult ApplyDamage(DamageDomain domain, int amount, int[] allocation = null)
+        public DamageResult ApplyDamage(DamageDomain domain, int amount, int[] allocation = null, bool consumeShield = true)
         {
             var result = new DamageResult
             {
@@ -81,6 +88,19 @@ namespace FallTower.Core
                 Deltas = new int[AttributeCount],
             };
             if (amount <= 0) return result;
+
+            // 护盾先行（§5.2.2）：先结算护盾与本轮一次性减伤，再入属性扣减；
+            // 战斗轮末聚合分配时护盾已由引擎逐笔结清，走 consumeShield:false 防止二次扣充能
+            if (consumeShield)
+            {
+                result.Shielded = ConsumeShield(amount);
+                amount -= result.Shielded;
+                if (amount <= 0)
+                {
+                    Damaged?.Invoke(result);
+                    return result;
+                }
+            }
 
             bool wasDead = IsDead;
             DomainIndices(domain, out int canonicalA, out int canonicalB);
@@ -129,18 +149,20 @@ namespace FallTower.Core
 
         // —— 恢复（三条通道共用全局账户，§7.7.1）——
 
-        // 休息（§12.2）：1 点/层，域内二选一 = 由调用方指定四维之一；次数在动作时即占用（满血休息是玩家自己的浪费）
+        // 短休恢复（§12.1）：1 点/次、每人每层最多 2 次，域内二选一 = 由调用方指定四维之一；
+        // "只能加到本房实际受损的域内"由休整流程层把关（Core 不掌握房间上下文）；
+        // 次数在动作时即占用（满血恢复是玩家自己的浪费），资格不结转下层。
         public RecoveryResult Rest(AttributeKind target)
         {
             var result = NewResult(RecoverySource.Rest);
             if (RefuseIfDead(ref result)) return result;
-            if (_restUsedThisLayer)
+            if (_restUsesThisLayer >= _rules.RestUsesPerLayer)
             {
-                result.RefuseReason = "本层已休息（休息每层 1 次，§12.2）";
+                result.RefuseReason = "本层短休恢复次数已用完（每层最多 " + _rules.RestUsesPerLayer + " 次，§12.1）";
                 Recovered?.Invoke(result);
                 return result;
             }
-            _restUsedThisLayer = true;
+            _restUsesThisLayer++;
             result.Gained = RecoverPoints((int)target, _rules.RestPointsPerLayer, result.Deltas);
             result.Success = true;
             Finish(ref result);
@@ -186,14 +208,64 @@ namespace FallTower.Core
             return result;
         }
 
-        // 层末进入下一层：休息次数随新层恢复（回响泉是每局额度，不重置）
-        public void BeginNewLayer()
+        // —— 护盾（§7.7.1 护盾账户，与治疗账户分账防"堆叠无敌"）——
+
+        // 道具授予"下一次受击吸收 X"型充能；账户按实际吸收记账（上限 rules.ShieldCap），
+        // 账户耗尽后再授予的护盾无效——购买限购之外的第二道闸（附录 C.6 分账推导）。
+        public bool AddShield(int points)
         {
-            _restUsedThisLayer = false;
+            if (points <= 0 || IsDead || _shieldBudget.Remaining <= 0) return false;
+            _shieldCharges.Add(points);
+            return true;
         }
 
-        // 跨场景接力（PlayerAttributesBody 场景切换用）：属性现值、已用治疗账户、已用泉数一并带回
-        public void RestoreCrossSceneState(int[] currents, int recoveryUsed, int springsUsed)
+        // 护盾结算（§5.2.2 先结算护盾与本轮一次性减伤，再汇总扣属性）：消耗队首充能并返回实际吸收点数。
+        // 每笔充能只作用于下一次受击——命中即耗，无论是否吸满（"下一次受到的伤害 −X"语义）。
+        public int ConsumeShield(int incomingAmount)
+        {
+            if (incomingAmount <= 0 || _shieldCharges.Count == 0) return 0;
+            int charge = _shieldCharges[0];
+            _shieldCharges.RemoveAt(0);
+            int absorb = charge < incomingAmount ? charge : incomingAmount;
+            int allowance = _shieldBudget.PeekAllowance(absorb);
+            if (allowance < 0) allowance = 0;
+            _shieldBudget.Consume(allowance);
+            return allowance;
+        }
+
+        public int[] SnapshotShieldCharges()
+        {
+            return _shieldCharges.ToArray();
+        }
+
+        // —— 平台休整·域内重分配（§12.4 免费动作，不进治疗账户）——
+        // 把当前域池在域内两项间重新摆放：合计守恒、单项不超出身初始上限；不能跨域凭空转移生命。
+        public RedistributeResult Redistribute(DamageDomain domain, int firstValue, int secondValue)
+        {
+            DomainIndices(domain, out int indexA, out int indexB);
+            var result = new RedistributeResult { Deltas = new int[AttributeCount] };
+            if (IsDead) { result.RefuseReason = "已倒下（死亡即出局，无复活路径）"; return result; }
+            if (firstValue < 0 || secondValue < 0) { result.RefuseReason = "重分配值不能为负"; return result; }
+            if (firstValue > _max[indexA] || secondValue > _max[indexB])
+            { result.RefuseReason = "单项不得超出身初始上限（§12.4）"; return result; }
+            if (firstValue + secondValue != _current[indexA] + _current[indexB])
+            { result.RefuseReason = "域池合计必须守恒（重分配只改损失落在哪项，不产生点数）"; return result; }
+            result.Deltas[indexA] = firstValue - _current[indexA];
+            result.Deltas[indexB] = secondValue - _current[indexB];
+            _current[indexA] = firstValue;
+            _current[indexB] = secondValue;
+            result.Success = true;
+            return result;
+        }
+
+        // 层末进入下一层：短休恢复资格随新层恢复、不结转（§12.2；回响泉是每局额度，不重置）
+        public void BeginNewLayer()
+        {
+            _restUsesThisLayer = 0;
+        }
+
+        // 跨场景接力（PlayerAttributesBody 场景切换用）：属性现值、已用治疗账户、已用泉数、护盾账户与充能一并带回
+        public void RestoreCrossSceneState(int[] currents, int recoveryUsed, int springsUsed, int shieldAccountUsed, int[] shieldCharges)
         {
             if (currents == null || currents.Length != AttributeCount) return;
             for (int i = 0; i < AttributeCount; i++)
@@ -207,7 +279,12 @@ namespace FallTower.Core
             _springsUsed = springsUsed < 0 ? 0 : springsUsed;
             if (_springsUsed > _rules.EchoSpringLimitPerMatch)
                 _springsUsed = _rules.EchoSpringLimitPerMatch;
-            _restUsedThisLayer = false; // 新场景=新层开始，休息次数可用
+            _shieldBudget.Restore(shieldAccountUsed < 0 ? 0 : shieldAccountUsed);
+            _shieldCharges.Clear();
+            if (shieldCharges != null)
+                for (int i = 0; i < shieldCharges.Length; i++)
+                    if (shieldCharges[i] > 0) _shieldCharges.Add(shieldCharges[i]);
+            _restUsesThisLayer = 0; // 新场景=新层开始，短休恢复资格可用
         }
 
         // —— 内部 ——

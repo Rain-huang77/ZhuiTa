@@ -6,11 +6,13 @@ namespace FallTower.Core
     // Core 自身不携带任何默认数值；红线校验（§4.2 总点数恒 36、单项 ≤12）在这里统一执行。
     public sealed class AttributeRules
     {
-        public int RestPointsPerLayer;       // 休息恢复点/层（V2.0 §12.2 = 1）
+        public int RestPointsPerLayer;       // 短休恢复点/次（V2.0(3) §12.1 = 1）
+        public int RestUsesPerLayer;         // 短休恢复次数/层（§12.1 每人每层最多 2 次 = 2）
         public int SalvePointsPerUse;        // 药膏恢复点/个（§7.2 C01 = 2，可跨域）
         public int EchoSpringPoints;         // 回响泉恢复点/泉（§10.6 R2 = 2，只加神志）
         public int EchoSpringLimitPerMatch;  // 回响泉每局次数上限（R2 = 2）
-        public int GlobalRecoveryCap;        // 全局治疗账户上限（§7.7.1 = 17：休息7+药膏6+回响泉4）
+        public int GlobalRecoveryCap;        // 全局治疗账户上限（§7.7.1 = 24：短休14+药膏6+回响泉4）
+        public int ShieldCap;                // 护盾账户上限（§7.7.1 = 6：针剂1×2+蜡盾2×2；另账，不与治疗共用）
         public int TotalPoints;              // 出身总点数红线（§4.2 = 36）
         public int SingleAttrMax;            // 单项上限红线（§4.2 = 12）
         public int[] DefaultProfile;         // 灰盒默认出身四维（下标序 = AttributeKind；正式版由出身表覆盖）
@@ -19,7 +21,9 @@ namespace FallTower.Core
         public List<string> Validate()
         {
             var problems = new List<string>();
-            if (RestPointsPerLayer <= 0) problems.Add("休息点/层必须为正");
+            if (RestPointsPerLayer <= 0) problems.Add("短休恢复点/次必须为正");
+            if (RestUsesPerLayer <= 0) problems.Add("短休恢复次数/层必须为正");
+            if (ShieldCap < 0) problems.Add("护盾账户上限不能为负");
             if (SalvePointsPerUse <= 0) problems.Add("药膏点/个必须为正");
             if (EchoSpringPoints <= 0) problems.Add("回响泉点数必须为正");
             if (EchoSpringLimitPerMatch < 0) problems.Add("回响泉每局次数不能为负");
