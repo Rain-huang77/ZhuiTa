@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62941d2313d373d46a60ee829f15d769, type: 3}
+  m_Name: weapon_w08_gravecrow
+  m_EditorClassIdentifier: 
+  _weaponId: W08
+  _displayName: "\u64AC\u5893\u64AC\u68CD"
+  _grade: 0
+  _description: "\u68CD\u5934\u6CBE\u7740\u6865\u57FA\u7070\u6D46\uFF0C\u63E1\u67C4\u5374\u523B\u7740\u5893\u56ED\u7F16\u53F7\u3002"
+  _power: 1
+  _speedTier: 2
+  _traitText: "\u53EF\u5F00\u95E8\u64AC\u9501\uFF1B\u5BF9\u77F3\u9020\u7269 +1"
+  _sellPrice: 2
+  _visualPrefab: {fileID: 0}

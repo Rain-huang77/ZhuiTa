@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 523089001f6dcea44aada6f9351f3c9f, type: 3}
+  m_Name: item_c08_loosebalm
+  m_EditorClassIdentifier: 
+  _itemId: C08
+  _displayName: "\u677E\u7F1A\u818F"
+  _category: 0
+  _rarity: 0
+  _description: "\u95FB\u8D77\u6765\u50CF\u677E\u8282\u6CB9\u548C\u81EA\u7531\u3002"
+  _effectText: "\u7ACB\u5373\u89E3\u9664\u81EA\u8EAB\u6216\u76F8\u90BB\u4E00\u540D\u961F\u53CB\u7684\u56F0\u7F1A"
+  _maxStack: 2
+  _effect: 7
+  _effectValue: 1
+  _price: 3
+  _purchaseLimit: 0

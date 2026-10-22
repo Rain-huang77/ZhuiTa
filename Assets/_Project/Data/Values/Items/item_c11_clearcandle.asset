@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 523089001f6dcea44aada6f9351f3c9f, type: 3}
+  m_Name: item_c11_clearcandle
+  m_EditorClassIdentifier: 
+  _itemId: C11
+  _displayName: "\u6E05\u5FC3\u8721\u70DB"
+  _category: 0
+  _rarity: 1
+  _description: "\u70B9\u71C3\u5B83\uFF0C\u4F4E\u8BED\u5C31\u5F97\u5148\u6572\u6572\u95E8\u3002"
+  _effectText: "\u6E05\u9664 1 \u4E2A\u7CBE\u795E\u5F31\u5316\u4E0E 1 \u4E2A\u8BC5\u5492\uFF1B\u4E0B\u4E00\u623F\u795E\u5FD7\u68C0\u5B9A
+    +1"
+  _maxStack: 2
+  _effect: 9
+  _effectValue: 1
+  _price: 5
+  _purchaseLimit: 0

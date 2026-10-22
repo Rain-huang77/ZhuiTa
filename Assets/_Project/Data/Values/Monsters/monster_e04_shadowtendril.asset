@@ -27,7 +27,7 @@ MonoBehaviour:
   _senseRadius: 8
   _attackRange: 1.5
   _attackCooldown: 1.1
-  _traits: 0
+  _traits: 8192
   _traitRadius: 4
   _swarmCooldownReductionPercent: 0
   _flatPhysicalReduction: 0
@@ -52,3 +52,6 @@ MonoBehaviour:
   _secondaryDamageAmount: 0
   _coinDropMin: 1
   _coinDropMax: 2
+  _phase2HpPercent: 50
+  _phase2Note: 
+  _targetRounds: 0

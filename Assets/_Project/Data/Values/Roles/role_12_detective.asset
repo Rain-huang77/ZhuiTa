@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093200f9a5aa49941b3e2b304d324c76, type: 3}
+  m_Name: role_12_detective
+  m_EditorClassIdentifier: 
+  _index: 12
+  _job: "\u4FA6\u63A2"
+  _displayName: "\u970D\u5EF6"
+  _title: 
+  _positioning: "\u53D6\u8BC1 / \u516C\u5F00\u4FE1\u606F\u6C47\u603B"
+  _kit: "\u5377\u5B97\u4E0E\u653E\u5927\u955C + \u591A\u7528\u5315\u9996"
+  _strength: 7
+  _agility: 9
+  _wit: 11
+  _sanity: 9

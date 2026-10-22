@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: attribute_rules
   m_EditorClassIdentifier: 
   _restPointsPerLayer: 1
+  _restUsesPerLayer: 2
   _salvePointsPerUse: 2
   _echoSpringPoints: 2
   _echoSpringLimitPerMatch: 2
-  _globalRecoveryCap: 17
+  _globalRecoveryCap: 24
+  _shieldCap: 6
   _totalPoints: 36
   _singleAttrMax: 12
   _defaultStrength: 9

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44c0471dd300ad468a7c36cfd0f1cef, type: 3}
+  m_Name: event_d4_candleshadow
+  m_EditorClassIdentifier: 
+  _eventId: D4
+  _displayName: "\u70DB\u5F71\u8C1C\u5899"
+  _kind: 1
+  _tier: 1
+  _description: "\u5899\u4E0A\u70DB\u5F71\u6447\u66F3\uFF0C\u62FC\u51FA\u4E0D\u8BE5\u5B58\u5728\u7684\u56FE\u666F\u3002\u636E\u8BF4\u51DD\u89C6\u5B83\u7684\u4EBA\u80FD\u53D6\u5F97\u573A\u666F\u788E\u7247\u2014\u2014\u4E5F\u53EF\u80FD\u88AB\u53CD\u566C\u3002"
+  _options:
+  - optionText: "\u51DD\u89C6\u70DB\u5F71\uFF0C\u76F4\u89C6\u5F02\u8C61"
+    gateAttribute: 3
+    gateTier: 11
+    gateModifier: 0
+    costCoins: 0
+    costSeconds: 0
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 2
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: "\u70DB\u5F71\u9661\u7136\u53CD\u8F6C\uFF0C\u4F60\u7684\u5F71\u5B50\u8FDF\u4E86\u4E00\u62CD\u624D\u8DDF\u4E0A\u2014\u2014"
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 20
+    failDamage: 1
+    failDamageIsMind: 1
+  - optionText: "\u95ED\u773C\u8D34\u5899\u7ED5\u884C\uFF08\u70E7 30 \u79D2\uFF09"
+    gateAttribute: 3
+    gateTier: 0
+    gateModifier: 0
+    costCoins: 0
+    costSeconds: 30
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: 
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 0
+    failDamage: 0
+    failDamageIsMind: 0
+  _encounterNote: 
+  _oncePerFloor: 1
+  _repeatable: 0
+  _maxUsesPerMatch: 0
+  _exhaustedText: 

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44c0471dd300ad468a7c36cfd0f1cef, type: 3}
+  m_Name: event_e7_clockmaker
+  m_EditorClassIdentifier: 
+  _eventId: E7
+  _displayName: "\u949F\u8868\u5320"
+  _kind: 3
+  _tier: 2
+  _description: "\u8001\u4EBA\u76D8\u817F\u5750\u5728\u4E00\u5806\u9F7F\u8F6E\u4E2D\u95F4\uFF0C\u6000\u91CC\u62B1\u7740\u4E00\u5EA7\u548C\u6C99\u6F0F\u8054\u52A8\u7684\u6000\u8868\u3002\u300C\u65F6\u95F4\u561B\uFF0C\u300D\u4ED6\u8BF4\uFF0C\u300C\u53EF\u4EE5\u7F1D\u8865\uFF0C\u4F46\u4EF7\u683C\u4E0D\u83F2\u3002\u300D\u6BCF\u5C40\u53EA\u80AF\u505A\u4E00\u5355\u3002"
+  _options:
+  - optionText: "\u4ED8 3 \u5E01\u6821\u51C6\u6C99\u6F0F\uFF08+30 \u79D2\uFF09"
+    gateAttribute: 0
+    gateTier: 0
+    gateModifier: 0
+    costCoins: 3
+    costSeconds: 0
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 30
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: 
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 0
+    failDamage: 0
+    failDamageIsMind: 0
+  _encounterNote: 
+  _oncePerFloor: 1
+  _repeatable: 0
+  _maxUsesPerMatch: 1
+  _exhaustedText: "\u8001\u4EBA\u628A\u6000\u8868\u63E3\u56DE\u6000\u91CC\uFF0C\u6447\u5934\u9053\uFF1A\u300C\u8FD9\u4E00\u5C40\uFF0C\u5854\u4E0D\u4F1A\u518D\u4E3A\u4F60\u591A\u505C\u7559\u4E86\u3002\u300D"

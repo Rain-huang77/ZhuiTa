@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ad21646a3ccd94fb53330710b601ba, type: 3}
+  m_Name: drop_table
+  m_EditorClassIdentifier: 
+  itemDrops:
+  - monster: {fileID: 11400000, guid: 7d763f96fd968754caa2846eb70a5882, type: 2}
+    item: {fileID: 11400000, guid: 8fb4fc2f423e4ee43becef64bff4a0b9, type: 2}
+    chancePercent: 20
+  - monster: {fileID: 11400000, guid: 6c5660a31422e294bbdd7130cc5c9e79, type: 2}
+    item: {fileID: 11400000, guid: e20e54c30ba810e46846319f5f841a4f, type: 2}
+    chancePercent: 50

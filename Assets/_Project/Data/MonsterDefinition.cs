@@ -13,7 +13,7 @@ namespace FallTower.Data
     [CreateAssetMenu(fileName = "Monster_", menuName = "FallTower/Monster Definition")]
     public class MonsterDefinition : ScriptableObject
     {
-        public enum Category { Monster, HostileHuman, Elite } // §5.4：怪物/敌对人类/精英（中立不参战，不建表）
+        public enum Category { Monster, HostileHuman, Elite, Boss } // §5.4：怪物/敌对人类/精英（中立不参战，不建表）；Boss=王座厅（§9.2，追加尾部保既有资产枚举序）
         public enum DamageType { Physical, Spiritual }       // 物理→扣玩家身体域，精神→扣精神域
 
         [Flags]
@@ -31,8 +31,22 @@ namespace FallTower.Data
             AoePulse = 1 << 8,       // H05 咏叹：每 N 次攻击对范围内玩家补一发精神伤
             ArmorLayers = 1 << 9,    // E12 蜡甲：每受 N 次物理伤害获 1 层减伤（上限层数）
             LastStand = 1 << 10,     // H04 躲债：每场一次，致命伤保留 N 点生命
-            AllyGuard = 1 << 11,     // H08 盾墙：邻域有其他敌人时受物理伤害 −
+            AllyGuard = 1 << 11,      // H08 盾墙：邻域有其他敌人时受物理伤害 −
             SecondaryDamage = 1 << 12, // H01/H05：每 N 次攻击改用副伤害类型与数值（交替/周期）
+
+            // —— 回合制专属（2026-10-21 Job5 追加；尾部追加保既有资产序）——
+            ShadowBind = 1 << 13,     // E04 缠影：命中使目标下次战斗先手 −1（跨战斗状态，demo 备注留档暂不生效）
+            WaxPool = 1 << 14,        // E05 蜡池：死亡时其他敌人先手 −1
+            InkBlot = 1 << 15,        // E08 染墨：命中使目标下次智慧检定 −1（跨战斗状态，demo 备注留档暂不生效）
+            UpsideDown = 1 << 16,     // E09 倒悬：攻击后上天花板，受近战（demo 口径=物理）伤害减半
+            Resonance = 1 << 17,      // E10 共鸣：受物理伤时鸣叫，其他水母先手 +1
+            BellToll = 1 << 18,       // E11 鸣钟：每 2 回合全体敌方单位先手 +1（仅剩它自己时无效）
+            CourierCall = 1 << 19,    // H03 疾行：每 3 回合呼叫 1 只塔鼠入场
+            WebSnare = 1 << 20,       // G01 织网：每 2 回合束缚一名玩家 1 回合
+            ForceSplit = 1 << 21,     // G03 封蜡：命中使目标本轮轮末分配强制均摊
+            ShadowDevour = 1 << 22,   // G04 吞影：命中使目标本次战斗后续轮次垫底（持续迟缓）
+            Choir = 1 << 23,          // G02/G02B 合唱：领唱+2 歌者存活时每回合对随机玩家精 2
+            StealCoin = 1 << 24,      // H06 拾荒：命中偷取 1 枚回响币（死亡不归还）
         }
 
         [Header("图鉴与分类（§8.2-§8.4）")]
@@ -85,6 +99,11 @@ namespace FallTower.Data
         [SerializeField] private int _coinDropMin;
         [SerializeField] private int _coinDropMax;
 
+        [Header("BOSS 专用（§9.2，Category=Boss 时由战斗运行时消费）")]
+        [SerializeField, Range(1, 100)] private int _phase2HpPercent = 50; // 阶段2触发生命线（%）
+        [SerializeField, TextArea(2, 3)] private string _phase2Note;       // 阶段2技能文本（如「锁链领域：全队敏捷 −1」）
+        [SerializeField] private int _targetRounds;                        // 目标轮数（平衡锚：BOSS 6-7 轮）
+
         public string MonsterId => _monsterId;
         public string DisplayName => _displayName;
         public string TraitNote => _traitNote;
@@ -125,5 +144,8 @@ namespace FallTower.Data
         public int SecondaryDamageAmount => _secondaryDamageAmount;
         public int CoinDropMin => _coinDropMin;
         public int CoinDropMax => _coinDropMax;
+        public int Phase2HpPercent => _phase2HpPercent;
+        public string Phase2Note => _phase2Note;
+        public int TargetRounds => _targetRounds;
     }
 }

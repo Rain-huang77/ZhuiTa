@@ -4,7 +4,9 @@
     "references": [
         "Data",
         "Gameplay",
-        "Inventory"
+        "Inventory",
+        "Core",
+        "Flow"
     ],
     "includePlatforms": [
         "Editor"

@@ -53,3 +53,6 @@ MonoBehaviour:
   _secondaryDamageAmount: 0
   _coinDropMin: 2
   _coinDropMax: 3
+  _phase2HpPercent: 50
+  _phase2Note: 
+  _targetRounds: 0

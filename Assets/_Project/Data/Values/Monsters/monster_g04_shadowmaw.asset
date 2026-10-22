@@ -18,7 +18,7 @@ MonoBehaviour:
     1 \u56DE\u5408\uFF08\u56DE\u5408\u5236\u72B6\u6001\uFF0C\u5F85\u6218\u6597\u7CFB\u7EDF\uFF09\u3002\u5B83\u5403\u6389\u7684\u5F71\u5B50\u6302\u5728\u808B\u9AA8\u4E0A\uFF0C\u50CF\u98CE\u5E72\u7684\u8863\u670D\u3002"
   _category: 2
   _tier: 3
-  _maxHp: 56
+  _maxHp: 48
   _strength: 2
   _spirit: 5
   _damageType: 1
@@ -28,7 +28,7 @@ MonoBehaviour:
   _senseRadius: 12
   _attackRange: 1.9
   _attackCooldown: 1.4
-  _traits: 0
+  _traits: 4194304
   _traitRadius: 4
   _swarmCooldownReductionPercent: 0
   _flatPhysicalReduction: 0
@@ -53,3 +53,6 @@ MonoBehaviour:
   _secondaryDamageAmount: 0
   _coinDropMin: 3
   _coinDropMax: 5
+  _phase2HpPercent: 50
+  _phase2Note: 
+  _targetRounds: 0

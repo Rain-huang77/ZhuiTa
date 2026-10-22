@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093200f9a5aa49941b3e2b304d324c76, type: 3}
+  m_Name: role_01_writer
+  m_EditorClassIdentifier: 
+  _index: 1
+  _job: "\u4F5C\u5BB6"
+  _displayName: "\u6E29\u781A\u79CB"
+  _title: "\u7B14"
+  _positioning: "\u60C5\u62A5 / \u4FA6\u8BFB / \u4E66\u9762\u516C\u793A"
+  _kit: "\u624B\u7A3F\u672C\uFF08\u4FA6\u8BFB +1 \u884C\u7EC6\u8282\uFF09"
+  _strength: 6
+  _agility: 8
+  _wit: 12
+  _sanity: 10

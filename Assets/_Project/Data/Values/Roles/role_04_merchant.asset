@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093200f9a5aa49941b3e2b304d324c76, type: 3}
+  m_Name: role_04_merchant
+  m_EditorClassIdentifier: 
+  _index: 4
+  _job: "\u5546\u4EBA"
+  _displayName: "\u6F58\u4F2F\u8861"
+  _title: "\u79E4"
+  _positioning: "\u7ECF\u6D4E / \u8BAE\u4EF7 / \u53CD\u5047\u8D27"
+  _kit: "\u79E4\u4E0E\u8D26\u7C3F\uFF08\u5F00\u5C40 +3 \u5E01\uFF09"
+  _strength: 7
+  _agility: 8
+  _wit: 12
+  _sanity: 9

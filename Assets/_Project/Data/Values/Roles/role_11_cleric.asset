@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093200f9a5aa49941b3e2b304d324c76, type: 3}
+  m_Name: role_11_cleric
+  m_EditorClassIdentifier: 
+  _index: 11
+  _job: "\u795E\u804C\u4EBA\u5458"
+  _displayName: "\u5B89\u51DB"
+  _title: "\u6301\u706F\u8005"
+  _positioning: "\u7CBE\u795E\u9632\u7EBF / \u56E2\u961F\u62A4\u76FE"
+  _kit: "\u62A4\u7B26\uFF08\u9996\u6B21\u7CBE\u795E\u4F24 -1\uFF09"
+  _strength: 7
+  _agility: 8
+  _wit: 9
+  _sanity: 12

@@ -4,7 +4,9 @@
     "references": [
         "UnityEngine.UI",
         "Unity.TextMeshPro",
-        "Gameplay"
+        "Gameplay",
+        "Data",
+        "Core"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44c0471dd300ad468a7c36cfd0f1cef, type: 3}
+  m_Name: event_t2_shackle
+  m_EditorClassIdentifier: 
+  _eventId: T2
+  _displayName: "\u56F0\u7F1A\u9501\u94FE"
+  _kind: 2
+  _tier: 1
+  _description: "\u4E00\u628A\u9508\u9501\u5361\u5728\u5FC5\u7ECF\u4E4B\u8DEF\u4E0A\uFF0C\u9501\u7740\u7684\u94C1\u94FE\u53E6\u4E00\u5934\u6CA1\u5165\u5899\u91CC\u3002\u7ED5\u662F\u7ED5\u4E0D\u5F00\u7684\u3002"
+  _options:
+  - optionText: "\u63B0\u5F00\u9508\u9501"
+    gateAttribute: 0
+    gateTier: 8
+    gateModifier: 0
+    costCoins: 0
+    costSeconds: 0
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: 
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 0
+    failDamage: 0
+    failDamageIsMind: 0
+  - optionText: "\u8010\u5FC3\u62E7\u9501\u82AF\uFF08\u70E7 30 \u79D2\uFF09"
+    gateAttribute: 0
+    gateTier: 0
+    gateModifier: 0
+    costCoins: 0
+    costSeconds: 30
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: 
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 0
+    failDamage: 0
+    failDamageIsMind: 0
+  _encounterNote: 
+  _oncePerFloor: 1
+  _repeatable: 0
+  _maxUsesPerMatch: 0
+  _exhaustedText: 

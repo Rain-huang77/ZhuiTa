@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093200f9a5aa49941b3e2b304d324c76, type: 3}
+  m_Name: role_07_alchemist
+  m_EditorClassIdentifier: 
+  _index: 7
+  _job: "\u836F\u5242\u5E08"
+  _displayName: "\u95FB\u4E5D"
+  _title: "\u4E5D\u5473"
+  _positioning: "\u8C03\u5408 / \u7CBE\u795E\u9632\u7EBF / \u5F00\u9501"
+  _kit: "\u836F\u7BB1\uFF08\u5C40\u5185\u8C03\u5408\u836F\u5242\uFF09"
+  _strength: 5
+  _agility: 8
+  _wit: 12
+  _sanity: 11

@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44c0471dd300ad468a7c36cfd0f1cef, type: 3}
+  m_Name: event_d9_shortcutdoor
+  m_EditorClassIdentifier: 
+  _eventId: D9
+  _displayName: "\u6377\u5F84\u95E8"
+  _kind: 1
+  _tier: 1
+  _description: "\u4E00\u6247\u77EE\u95E8\u659C\u63D2\u5728\u5899\u89D2\uFF0C\u95E8\u540E\u98CE\u58F0\u5F88\u6025\u2014\u2014\u662F\u80FD\u7701\u4E0B\u5927\u6BB5\u8DEF\u7684\u6377\u5F84\u3002"
+  _options:
+  - optionText: "\u64AC\u7814\u9501\u7C27"
+    gateAttribute: 2
+    gateTier: 8
+    gateModifier: 0
+    costCoins: 0
+    costSeconds: 0
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 60
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: "\u9501\u7C27\u5D29\u65AD\uFF0C\u56DE\u58F0\u5728\u95E8\u540E\u70B8\u5F00\u2014\u2014\u60CA\u52A8\u4E86\u5B88\u536B"
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 20
+    failDamage: 0
+    failDamageIsMind: 0
+  - optionText: "\u62A1\u80A9\u649E\u95E8"
+    gateAttribute: 0
+    gateTier: 8
+    gateModifier: 0
+    costCoins: 0
+    costSeconds: 0
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 60
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: "\u95E8\u7EB9\u4E1D\u4E0D\u52A8\uFF0C\u5DE8\u54CD\u5F15\u6765\u4E86\u5B88\u536B"
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 20
+    failDamage: 0
+    failDamageIsMind: 0
+  - optionText: "\u82B1 3 \u5E01\u5411\u5B88\u95E8\u4EBA\u4E70\u94A5\u5319"
+    gateAttribute: 2
+    gateTier: 0
+    gateModifier: 0
+    costCoins: 3
+    costSeconds: 0
+    costDamage: 0
+    costDamageIsMind: 0
+    reward:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 60
+      randomDraw: 0
+    shufflePoolCount: 0
+    failText: 
+    failPenalty:
+      coins: 0
+      items: []
+      pickPool: []
+      weaponPool: []
+      bonusSeconds: 0
+      randomDraw: 0
+    failBurnSeconds: 0
+    failDamage: 0
+    failDamageIsMind: 0
+  _encounterNote: 
+  _oncePerFloor: 1
+  _repeatable: 0
+  _maxUsesPerMatch: 0
+  _exhaustedText: 

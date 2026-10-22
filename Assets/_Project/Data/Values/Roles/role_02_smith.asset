@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093200f9a5aa49941b3e2b304d324c76, type: 3}
+  m_Name: role_02_smith
+  m_EditorClassIdentifier: 
+  _index: 2
+  _job: "\u5DE5\u5320"
+  _displayName: "\u9646\u948F"
+  _title: "\u7827"
+  _positioning: "\u953B\u9020 / \u4FEE\u590D / \u7834\u95E8"
+  _kit: "\u5DE5\u5177\u7EC4\uFF08\u953B\u9020\u8017\u65F6\u51CF\u534A\uFF09+ \u591A\u7528\u5315\u9996"
+  _strength: 10
+  _agility: 8
+  _wit: 10
+  _sanity: 8

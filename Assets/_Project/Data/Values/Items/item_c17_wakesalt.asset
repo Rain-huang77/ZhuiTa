@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 523089001f6dcea44aada6f9351f3c9f, type: 3}
+  m_Name: item_c17_wakesalt
+  m_EditorClassIdentifier: 
+  _itemId: C17
+  _displayName: "\u6E05\u9192\u76D0"
+  _category: 0
+  _rarity: 0
+  _description: "\u76D0\u7C92\u843D\u5728\u820C\u5C16\u65F6\uFF0C\u4F60\u60F3\u8D77\u95E8\u662F\u4ECE\u5916\u9762\u9501\u4E0A\u7684\u3002"
+  _effectText: "\u6E05\u9664\u81EA\u8EAB 1 \u4E2A\u5185\u5978\u8BC5\u5492"
+  _maxStack: 4
+  _effect: 11
+  _effectValue: 1
+  _price: 3
+  _purchaseLimit: 4

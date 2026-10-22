@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62941d2313d373d46a60ee829f15d769, type: 3}
+  m_Name: weapon_w07_censerflail
+  m_EditorClassIdentifier: 
+  _weaponId: W07
+  _displayName: "\u70DB\u53F0\u8FDE\u67B7"
+  _grade: 0
+  _description: "\u94FE\u5C3E\u8721\u6CEA\u91CC\u5C01\u7740\u4E00\u5C0F\u7247\u70E7\u7126\u75C5\u5386\u3002"
+  _power: 1
+  _speedTier: 2
+  _traitText: "\u5BF9\u8721\u4EBA +1"
+  _sellPrice: 2
+  _visualPrefab: {fileID: 0}

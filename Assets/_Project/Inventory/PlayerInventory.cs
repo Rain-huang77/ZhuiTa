@@ -21,6 +21,14 @@ namespace FallTower.Inventory
         private static readonly List<ItemStack> _carryOver = new List<ItemStack>();
         private static int _carryCoins;
 
+        // 对局边界复位（回主菜单/选人场景时由 StartingKitGranter 调用）：清空跨局接力，
+        // 上一局的背包不再泄进新对局（属性接力为既有灰盒行为，本条不动它）
+        public static void ResetCarryOver()
+        {
+            _carryOver.Clear();
+            _carryCoins = 0;
+        }
+
         // —— 运行时登记（联机前瞻）：最新生成的玩家背包，供面板等观察者显式订阅。
         // 这是 DEVELOPMENT §3 禁 Find 红线的合法替代通路（显式注册，不靠场景搜索）；
         // 正式版 NGO 接入后由 NetworkBehaviour + IsLocalPlayer 判定取代（DEVELOPMENT §2.1）。
@@ -135,6 +143,16 @@ namespace FallTower.Inventory
             if (amount <= 0) return;
             _coins += amount;
             OnChanged?.Invoke();
+        }
+
+        // 消费回响币（交易/奖励事件）：余额不足返回 false 不扣（UI 据此置灰按钮）
+        public bool TrySpendCoins(int amount)
+        {
+            if (amount <= 0) return true;
+            if (_coins < amount) return false;
+            _coins -= amount;
+            OnChanged?.Invoke();
+            return true;
         }
     }
 }

@@ -18,7 +18,7 @@ MonoBehaviour:
     \u22122\u3001\u5355\u6B21\u81F3\u5C11 1\uFF1B\u91CD\u51FB\u5F85\u6B66\u5668\u7CFB\u7EDF\u63A5\u5165\uFF09\u3002\u56DE\u5ECA\u7684\u680F\u6746\u96D5\u5F97\u592A\u50CF\u4EBA\uFF0C\u67D0\u5929\u591C\u91CC\u5C31\u7AD9\u4E86\u8D77\u6765\u3002"
   _category: 0
   _tier: 1
-  _maxHp: 7
+  _maxHp: 6
   _strength: 0
   _spirit: 0
   _damageType: 0
@@ -53,3 +53,6 @@ MonoBehaviour:
   _secondaryDamageAmount: 0
   _coinDropMin: 1
   _coinDropMax: 2
+  _phase2HpPercent: 50
+  _phase2Note: 
+  _targetRounds: 0

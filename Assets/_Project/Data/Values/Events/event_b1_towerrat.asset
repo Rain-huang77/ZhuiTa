@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44c0471dd300ad468a7c36cfd0f1cef, type: 3}
+  m_Name: event_b1_towerrat
+  m_EditorClassIdentifier: 
+  _eventId: B1
+  _displayName: "\u5854\u9F20\u7FA4"
+  _kind: 0
+  _tier: 1
+  _description: "\u788E\u7816\u5806\u7AB8\u7AA3\u4F5C\u54CD\u2014\u2014\u5854\u9F20\u4ECE\u74E6\u783E\u95F4\u56F4\u62E2\u8FC7\u6765\uFF0C\u7EEF\u7EA2\u7684\u773C\u775B\u6620\u7740\u70DB\u5149\u3002\u65A9\u6740\u4E03\u53EA\u4EE5\u4E0A\u53EF\u518D\u6296\u843D
+    2 \u679A\u56DE\u54CD\u5E01\u3002"
+  _options: []
+  _encounterNote: "\u5854\u9F20\u7FA4\uFF08demo \u573A\u666F\u6446 1 \u53EA\uFF09"
+  _oncePerFloor: 1
+  _repeatable: 0
+  _maxUsesPerMatch: 0
+  _exhaustedText: 
