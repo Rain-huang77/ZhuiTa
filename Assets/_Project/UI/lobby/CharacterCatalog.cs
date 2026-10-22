@@ -20,6 +20,11 @@ namespace FallTower.UI
         public int agility;
         public int intellect;
         public int spirit;
+        // 人物设定案 V0.1 的档案展示字段（2026-10-12 需求）：选人特写时随信息面板展示
+        public string age;         // 档案行：年代 · 年龄 · 性别
+        public string personality; // 性格
+        public string reason;      // 入塔理由
+        public string hook;        // 叙事钩子（设定案无独立钩子的角色用塔志文案）
     }
 
     [Serializable]

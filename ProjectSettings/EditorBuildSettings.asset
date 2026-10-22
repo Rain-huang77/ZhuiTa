@@ -74,6 +74,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Lobby.scene
     guid: 8e59089230f8c414196e60ff44fff763
+  - enabled: 1
+    path: Assets/Scenes/EventGallery.scene
+    guid: 1261a5316ab9c5e4eb74859c304f7105
   m_BuildProfiles: []
   m_configObjects: {}
   m_SlimFeaturesWeixinMiniGame:

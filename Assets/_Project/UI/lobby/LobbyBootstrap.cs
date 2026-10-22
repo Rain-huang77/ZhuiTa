@@ -12,8 +12,9 @@ namespace FallTower.UI
     // ① Boot 场景加载后接管"开始对局"按钮——既有 MenuStartMatchLoader 冻结不改（DEVELOPMENT §3），
     //    在运行时移除其监听并改投 Lobby 场景；若反射移除失败，后注册监听里的同帧 LoadScene 会
     //    覆盖先前的"Game"加载，终点仍是 Lobby（双保险，任一路径都成立）。
-    // ② Lobby 场景加载后动态挂载 LobbyDirector——场景文件不挂脚本、无编辑器接线，
-    //    规避团结引擎 .meta guid 不可手写的问题（项目记忆）。
+    // ② 旧展台导演分支 2026-10-10 场景重做后停用：桌面选人改为场景里的 CharacterPicker 实例
+    //    （编辑器菜单「FallTower/生成桌面选人卡片」写入，见 TableCharacterPicker/TableCardAuthoring），
+    //    本类只保留 Boot 按钮跳转与主菜单音频搬移。
     public static class LobbyBootstrap
     {
         private const string BootSceneName = "Boot";
@@ -23,6 +24,7 @@ namespace FallTower.UI
         // 同一按钮被 sceneLoaded 与 AfterSceneLoad 直调双路径重复命中时只接一次
         private static Button _wiredButton;
 
+        // 2026-10-10 场景重做：入口恢复，但只保 Boot 按钮跳转；旧展台导演不再挂载（OnSceneLoaded 里分支停用）。
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
         {
@@ -35,6 +37,9 @@ namespace FallTower.UI
         // 兜底路径：RuntimeInitializeOnLoadMethod(AfterSceneLoad) 在首个场景加载完成后直调一次安装。
         // 不再单赌 sceneLoaded 事件的到达时机（2026-10-02 实测：仅靠 BeforeSceneLoad 订阅时
         // Boot 首场景的接管没生效，开始对局仍走旧链路直进 Game）——两条路径幂等互补。
+        // 兜底路径：RuntimeInitializeOnLoadMethod(AfterSceneLoad) 在首个场景加载完成后直调一次安装。
+        // 必须保留（2026-10-02 实测：仅靠 BeforeSceneLoad 订阅时首场景收不到 sceneLoaded，
+        // Play 直开 Boot 的按钮接管会整个失效）；OnSceneLoaded 里仅剩 Boot 分支，Lobby 导演分支已停用。
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void InstallOnActiveScene()
         {
@@ -45,7 +50,8 @@ namespace FallTower.UI
         {
             if (mode != LoadSceneMode.Single) return;
             if (scene.name == BootSceneName) InstallBootRedirect(scene);
-            else if (scene.name == LobbySceneName) InstallLobby(scene);
+            // 2026-10-10 场景重做：Lobby 展台导演停用，桌面选人由场景内 CharacterPicker 实例接管
+            // else if (scene.name == LobbySceneName) InstallLobby(scene);
         }
 
         private static void InstallLobby(Scene scene)

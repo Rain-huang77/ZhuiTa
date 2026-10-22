@@ -795,6 +795,7 @@ MonoBehaviour:
   _targetScene: Floor5_Room
   _doorId: A
   _interactKey: 101
+  _onlyFromPositiveLocalZ: 1
 --- !u!65 &478191457
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -830,6 +831,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _targetScene: Floor5_Room
   _doorId: A
+  _interactKey: 101
+  _onlyFromNegativeLocalZ: 1
 --- !u!1 &569320947
 GameObject:
   m_ObjectHideFlags: 0
@@ -880,6 +883,7 @@ MonoBehaviour:
   _targetScene: Floor5_Room
   _doorId: B
   _interactKey: 101
+  _onlyFromPositiveLocalZ: 1
 --- !u!65 &569320950
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -915,6 +919,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _targetScene: Floor5_Room
   _doorId: B
+  _interactKey: 101
+  _onlyFromNegativeLocalZ: 1
 --- !u!1001 &698638676
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1010,11 +1016,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _capacity: 20
   _coins: 21
-  _stacks:
-  - item: {fileID: 11400000, guid: 945358cfc8e6a5149804d1774ce0697d, type: 2}
-    count: 2
-  - item: {fileID: 11400000, guid: c55caccf6c0ea0a4688e4d0e970ac5c0, type: 2}
-    count: 1
+  _stacks: []
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0

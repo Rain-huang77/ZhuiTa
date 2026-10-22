@@ -27,9 +27,9 @@ namespace FallTower.UI
         private float _amplitude;      // 0静止→1行走，起停平滑避免四肢跳变
         private float _crouchBlend = 1f; // 1=站 CrouchScaleY=蹲，与蹲姿相机同速过渡
 
-        // BeforeSceneLoad 早于任何场景对象的 Awake：预置玩家（SampleScene 系）与 SceneFlow
-        // 运行时实例化（Game/Room）的 PlayerAttributesBody.Awake 都晚于本订阅，全覆盖
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        // 2026-10-10 停用：对局身体统一换用 ArmoredMan 正式模型（PlayerFirstPerson.prefab 的 BodyModel），
+        // 不再按所选角色换占位小人。恢复占位换装 = 取消下行特性注释。
+        // [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
         {
             PlayerAttributesBody.Spawned -= OnPlayerSpawned;
