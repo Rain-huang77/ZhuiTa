@@ -22,6 +22,8 @@ namespace FallTower.Gameplay
             public int[] Currents;
             public int RecoveryUsed;
             public int SpringsUsed;
+            public int ShieldAccountUsed;
+            public int[] ShieldCharges;
         }
 
         private static CarryState _carry;
@@ -56,6 +58,13 @@ namespace FallTower.Gameplay
             }
 
             var rules = _rules.BuildRules();
+
+            // 14 职业出身表覆盖（AttributeRulesAsset 头注释明定的正式路径；2026-10-09 经技术负责人授权
+            // 解冻本处）：同物体 PlayerRoleBody（DefaultExecutionOrder 更早，选人已解析）把所选角色
+            // 出身四维写进规则构建结果；未选人/未挂组件时保持默认出身，校验流程与默认出身共用同一套。
+            var roleBody = GetComponent<PlayerRoleBody>();
+            if (roleBody != null) roleBody.OverwriteProfile(rules);
+
             var problems = rules.Validate();
             if (problems.Count > 0)
             {
@@ -66,7 +75,8 @@ namespace FallTower.Gameplay
 
             _attributes = new PlayerAttributes(rules);
             if (_carry.HasState)
-                _attributes.RestoreCrossSceneState(_carry.Currents, _carry.RecoveryUsed, _carry.SpringsUsed);
+                _attributes.RestoreCrossSceneState(_carry.Currents, _carry.RecoveryUsed, _carry.SpringsUsed,
+                    _carry.ShieldAccountUsed, _carry.ShieldCharges);
 
             _attributes.Damaged += r => Damaged?.Invoke(r);
             _attributes.Recovered += r => Recovered?.Invoke(r);
@@ -86,6 +96,8 @@ namespace FallTower.Gameplay
                 Currents = _attributes.SnapshotCurrents(),
                 RecoveryUsed = _attributes.Budget.Used,
                 SpringsUsed = _attributes.EchoSpringsUsed,
+                ShieldAccountUsed = _attributes.ShieldAccountUsed,
+                ShieldCharges = _attributes.SnapshotShieldCharges(),
             };
         }
 

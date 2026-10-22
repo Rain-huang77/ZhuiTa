@@ -1,0 +1,21 @@
+{
+    "name": "Flow",
+    "rootNamespace": "FallTower.Gameplay",
+    "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Core",
+        "Data",
+        "Gameplay",
+        "Inventory"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -110,6 +110,13 @@ namespace FallTower.Gameplay
 
         private void Update()
         {
+            // 【Job4】会话沙漏接管：SessionFlow.Running 时旧场景级倒计时整体休眠
+            //（不画、不走秒、不触发 Expired）——沙漏系统是唯一时钟源，避免双表并行。
+            if (SessionFlow.Running)
+            {
+                if (CountdownText != null) CountdownText.gameObject.SetActive(false);
+                return;
+            }
             if (!_hasStarted || (!ShowInCurrentScene() && CountdownText == null)) return;
             if (!_isPaused && _remainingSeconds > 0f)
             {
@@ -122,6 +129,7 @@ namespace FallTower.Gameplay
 
         private void OnGUI()
         {
+            if (SessionFlow.Running) return; // 【Job4】会话沙漏接管期间旧倒计时不再绘制
             if (CountdownText != null || HasSceneCountdownText()) return;
             if (!_hasStarted || !ShowInCurrentScene()) return;
             const string label = "塌陷倒計時";
