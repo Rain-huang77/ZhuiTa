@@ -1,0 +1,1109 @@
+fileFormatVersion: 2
+guid: DnoXsyKtVHnlxg7TAsIUJCThvrFPOpSAgO70JAr27qdCXAVX9mq5Ndg=
+ModelImporter:
+  serializedVersion: 22361
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    aCLCompressionLevel: 3
+    aCLCurvePrecision: 0.01
+    aCLFastSampleMode: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+    tuanjieGIEnable: 0
+    tuanjieGIGenSDFFactor: 1
+    tuanjieGIGenSDFBias: 0.25
+    tuanjieGIDoubleSidedMode: 0
+    tuanjieGIGenFacetNums: 12
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    totalVerticesCount: 1271361
+    totalTrianglesCount: 1136414
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  virtualGeometry:
+    virtualGeometry: 0
+    useTransparent: 0
+    setVGForeachMesh: 0
+    isFirstUse: 1
+    virtualGeometrySettings:
+      generateGeometryBuffer: 0
+      surfaceCompensation: 0
+      allMeshUse: 1
+      ignoreSimpleMesh: 0
+      transformScaleState: 0
+      isPossibleOverflow: 0
+      hasBoneData: 0
+      isBoneCountOverflow: 0
+    virtualGeometryPlatformSettings: []
+    selectedVGMeshes:
+    - index: 0
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 1
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 2
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 3
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 4
+      meshName: 2ee7fbda-ac50-4645-ae40-daf74a65e091
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 5
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 6
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 7
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 8
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 9
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 10
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 11
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 12
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 13
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.004
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 14
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.005
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 15
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.006
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 16
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.007
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 17
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.008
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 18
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.009
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 19
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.010
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 20
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.011
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 21
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.012
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 22
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.013
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 23
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.014
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 24
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.015
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 25
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.016
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 26
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.017
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 27
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.018
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 28
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.019
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 29
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.020
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 30
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.021
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 31
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.022
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 32
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.023
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 33
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.024
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 34
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.025
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 35
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.026
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 36
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.027
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 37
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.028
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 38
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.029
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 39
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.030
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 40
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.031
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 41
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.032
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 42
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.033
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 43
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.034
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 44
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.035
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 45
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.036
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 46
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.037
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 47
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.038
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 48
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.039
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 49
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.040
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 50
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.041
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 51
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.042
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 52
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.043
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 53
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.044
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 54
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.045
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 55
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.046
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 56
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.047
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 57
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.048
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 58
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.049
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 59
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.050
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 60
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.051
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 61
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.052
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 62
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.053
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 63
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.054
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 64
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.055
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 65
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.056
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 66
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.057
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 67
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.058
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 68
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.059
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 69
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.060
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 70
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.061
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 71
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.062
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 72
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.063
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 73
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.064
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 74
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.065
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 75
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.066
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 76
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.067
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 77
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.068
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 78
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.069
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 79
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.070
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 80
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.071
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 81
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.072
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 82
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.073
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 83
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.074
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 84
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.075
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 85
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.076
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 86
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.077
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 87
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.078
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 88
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.079
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 89
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 90
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 91
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 92
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 93
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 94
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 95
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 96
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 97
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.004
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 98
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.005
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 99
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.006
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 100
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.007
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 101
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.008
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 102
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.009
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 103
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.010
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 104
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.011
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 105
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.012
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 106
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.013
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 107
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.014
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 108
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.015
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 109
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.016
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 110
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.017
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 111
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.018
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 112
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.019
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 113
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.020
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 114
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.021
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 115
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.022
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 116
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.023
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 117
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.024
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 118
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.025
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 119
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.026
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 120
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.027
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    supportVGMeshes:
+    - index: 0
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 1
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 2
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 3
+      meshName: 11b1506b-6b80-478c-ab04-e998d8a5b3d4.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 4
+      meshName: 2ee7fbda-ac50-4645-ae40-daf74a65e091
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 5
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 6
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 7
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 8
+      meshName: 393bcaa3-5f92-4c8a-a19f-62fb7e82fa3b.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 9
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 10
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 11
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 12
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 13
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.004
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 14
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.005
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 15
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.006
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 16
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.007
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 17
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.008
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 18
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.009
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 19
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.010
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 20
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.011
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 21
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.012
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 22
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.013
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 23
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.014
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 24
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.015
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 25
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.016
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 26
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.017
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 27
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.018
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 28
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.019
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 29
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.020
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 30
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.021
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 31
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.022
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 32
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.023
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 33
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.024
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 34
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.025
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 35
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.026
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 36
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.027
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 37
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.028
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 38
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.029
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 39
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.030
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 40
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.031
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 41
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.032
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 42
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.033
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 43
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.034
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 44
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.035
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 45
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.036
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 46
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.037
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 47
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.038
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 48
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.039
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 49
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.040
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 50
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.041
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 51
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.042
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 52
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.043
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 53
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.044
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 54
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.045
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 55
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.046
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 56
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.047
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 57
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.048
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 58
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.049
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 59
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.050
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 60
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.051
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 61
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.052
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 62
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.053
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 63
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.054
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 64
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.055
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 65
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.056
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 66
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.057
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 67
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.058
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 68
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.059
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 69
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.060
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 70
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.061
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 71
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.062
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 72
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.063
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 73
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.064
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 74
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.065
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 75
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.066
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 76
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.067
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 77
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.068
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 78
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.069
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 79
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.070
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 80
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.071
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 81
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.072
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 82
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.073
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 83
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.074
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 84
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.075
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 85
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.076
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 86
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.077
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 87
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.078
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 88
+      meshName: 8e7c141d-5cc9-40b0-95df-98f7b146f3d0.079
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 89
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 90
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 91
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 92
+      meshName: 9344313e-7687-4da2-bb68-08913e1ba9ed.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 93
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 94
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.001
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 95
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.002
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 96
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.003
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 97
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.004
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 98
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.005
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 99
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.006
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 100
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.007
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 101
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.008
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 102
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.009
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 103
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.010
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 104
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.011
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 105
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.012
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 106
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.013
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 107
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.014
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 108
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.015
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 109
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.016
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 110
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.017
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 111
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.018
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 112
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.019
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 113
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.020
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 114
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.021
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 115
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.022
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 116
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.023
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 117
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.024
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 118
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.025
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 119
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.026
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 120
+      meshName: ab438c4d-7d69-4fae-b11e-3e29b36beb10.027
+      lodLevel: 0
+      meshGeometryBuffer: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  overrideDefaultPose: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    namedPoseList:
+    - name: Default
+      skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    defaultPoseIndex: -1
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
