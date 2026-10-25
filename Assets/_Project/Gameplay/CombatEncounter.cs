@@ -330,12 +330,12 @@ namespace FallTower.Gameplay
                 var def = pair.Value;
                 if (def == null) continue;
                 // 普通怪掉币带（一段 1-2 / 三段 2-3，§8.7；含召唤体无 def 不计）
-                coins += UnityEngine.Random.Range(def.CoinDropMin, def.CoinDropMax + 1);
+                coins += GameRandom.Range(def.CoinDropMin, def.CoinDropMax);
                 if (def.MonsterId == "E01") ratKills++;
                 // 主题掉落（drop_table：E03 蜡人 20% 清心蜡烛 / H02 叛逃修士 50% 低语面具）
                 if (_dropTable != null && _dropTable.itemDrops != null)
                     foreach (var row in _dropTable.itemDrops)
-                        if (row.monster == def && row.item != null && UnityEngine.Random.Range(1, 101) <= row.chancePercent)
+                        if (row.monster == def && row.item != null && GameRandom.Roll(100) <= row.chancePercent)
                             droppedItems.Add(row.item);
                 // 精英首杀 +5 币（§8.4 首杀奖励；跨局"首杀"以会话为界——demo 单局口径）
                 if (def.Kind == MonsterDefinition.Category.Elite && SessionFlow.RegisterEliteFirstKill(def.MonsterId))
@@ -464,12 +464,12 @@ namespace FallTower.Gameplay
             component.enabled = false;
         }
 
-        // 联机后改为主机密封随机流；单机切片直接用引擎随机
+        // 战斗骰经 GameRandom 单一入口（联机期主机替换 Current 即全链收敛，§2.5/§19）
         private sealed class UnityRandom : ICombatRandom
         {
             public int Roll(int sides)
             {
-                return UnityEngine.Random.Range(1, sides + 1);
+                return GameRandom.Roll(sides);
             }
         }
     }

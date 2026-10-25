@@ -2,24 +2,48 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 namespace FallTower.Gameplay
 {
-    // 会话 HUD（Job4 最小功能版；Job9 出正式版沙漏条/结局画面）：
-    // 顶部血锈红沙漏条 + 剩余时间；停表阶段转灰显示「塔在等你」；坠塔全屏遮罩。
-    // 休整横幅已由 RestPanel（Job7）接管——休整期 UI 全部归休整面板，本类只保留走表态。
+    // 会话 HUD 正式版（Job9，§17.1 常驻项）：
+    // - 沙漏条：顶部血锈红走表态；停表阶段转灰「塔在等你」；低于 5 分钟脉冲闪烁+心跳循环音；
+    // - 塔层与段位：右侧 8 格塔身刻度（三段位 2/2/3），当前层烛光金高亮，段位跃升横幅「审理又近了一层」；
+    // - 终局结算画面：坠塔（沙漏归零）/王座胜利共用——到达层、对局时长、纪要条目统计+「回到主菜单」；
+    //   王座胜利由 ShowVictory 接入（Job8 王座厅接线），回 Boot 的超时兜底归 SessionHost。
+    // 休整期 UI 全部归 RestPanel（Job7），本类只保留走表态。音频走 Resources（HUD 运行时构建无序列化载体）。
     public sealed class SessionHud : MonoBehaviour
     {
         private static readonly Color RustRed = new Color(0.54f, 0.18f, 0.17f);
+        private static readonly Color BrightRed = new Color(0.78f, 0.22f, 0.20f);
         private static readonly Color Parchment = new Color(0.91f, 0.86f, 0.75f);
         private static readonly Color GrayStop = new Color(0.42f, 0.42f, 0.44f);
+        private static readonly Color CandleGold = new Color(0.79f, 0.64f, 0.15f);
+        private const float PulseBelowSeconds = 300f; // §17.1：低于 5 分钟脉冲闪烁 + 心跳音
 
-        private Canvas _canvas;
-        private RectTransform _barBg;
+        private static SessionHud _current;
+
         private RectTransform _barFill;
+        private Image _barFillImage;
         private TMP_Text _timeText;
         private TMP_Text _stateText;
-        private GameObject _collapse;
+
+        private readonly Image[] _floorMarks = new Image[8];   // 塔身刻度（下标 0-7 = 第 1-8 格）
+        private readonly TMP_Text[] _floorLabels = new TMP_Text[8];
+        private TMP_Text _floorCaption;
+        private int _lastFloor = -1;
+        private int _lastTier;
+
+        private CanvasGroup _tierBanner;
+        private float _bannerTimer;
+
+        private GameObject _settle;
+        private TMP_Text _settleTitle;
+        private TMP_Text _settleSub;
+        private TMP_Text _settleStats;
+        private float _settleTimer;
+
+        private AudioSource _heartbeat;
         private float _flashUntil;
 
         public static SessionHud Create(Transform parent)
@@ -31,9 +55,10 @@ namespace FallTower.Gameplay
 
         private void Awake()
         {
-            _canvas = gameObject.AddComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = 90;
+            _current = this;
+            var canvas = gameObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay; // 团结引擎默认 WorldSpace，必须显式改
+            canvas.sortingOrder = 90;
             var scaler = gameObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -46,7 +71,22 @@ namespace FallTower.Gameplay
                 es.AddComponent<EventSystem>();
                 es.AddComponent<StandaloneInputModule>();
             }
-            Build();
+
+            BuildSandglass();
+            BuildTowerGauge();
+            BuildTierBanner();
+            BuildSettle();
+
+            var clip = Resources.Load<AudioClip>("HUD/SFX_HeartBeatLoopPulse");
+            if (clip != null)
+            {
+                _heartbeat = gameObject.AddComponent<AudioSource>();
+                _heartbeat.clip = clip;
+                _heartbeat.loop = true;
+                _heartbeat.playOnAwake = false;
+                _heartbeat.volume = 0.4f;
+            }
+
             SessionFlow.PhaseChanged += OnPhaseChanged;
             SessionFlow.TimeAdded += OnTimeAdded;
             SessionFlow.Collapsed += OnCollapsed;
@@ -55,31 +95,34 @@ namespace FallTower.Gameplay
 
         private void OnDestroy()
         {
+            if (ReferenceEquals(_current, this)) _current = null;
             SessionFlow.PhaseChanged -= OnPhaseChanged;
             SessionFlow.TimeAdded -= OnTimeAdded;
             SessionFlow.Collapsed -= OnCollapsed;
         }
 
-        private void Build()
+        // —— 构建 ——
+
+        private void BuildSandglass()
         {
             var root = (RectTransform)transform;
 
-            _barBg = NewRect("BarBg", root);
-            _barBg.anchorMin = _barBg.anchorMax = new Vector2(0.5f, 1f);
-            _barBg.pivot = new Vector2(0.5f, 1f);
-            _barBg.anchoredPosition = new Vector2(0f, -26f);
-            _barBg.sizeDelta = new Vector2(640f, 16f);
-            var bg = _barBg.gameObject.AddComponent<Image>();
+            var barBg = NewRect("BarBg", root);
+            barBg.anchorMin = barBg.anchorMax = new Vector2(0.5f, 1f);
+            barBg.pivot = new Vector2(0.5f, 1f);
+            barBg.anchoredPosition = new Vector2(0f, -26f);
+            barBg.sizeDelta = new Vector2(640f, 16f);
+            var bg = barBg.gameObject.AddComponent<Image>();
             bg.color = new Color(0.08f, 0.06f, 0.08f, 0.85f);
 
-            _barFill = NewRect("BarFill", _barBg);
+            _barFill = NewRect("BarFill", barBg);
             _barFill.anchorMin = new Vector2(0f, 0f);
             _barFill.anchorMax = new Vector2(0f, 1f);
             _barFill.pivot = new Vector2(0f, 0.5f);
             _barFill.anchoredPosition = Vector2.zero;
             _barFill.sizeDelta = new Vector2(640f, 0f);
-            var fill = _barFill.gameObject.AddComponent<Image>();
-            fill.color = RustRed;
+            _barFillImage = _barFill.gameObject.AddComponent<Image>();
+            _barFillImage.color = RustRed;
 
             _timeText = NewText(root, "Time", 30f, Parchment, TextAlignmentOptions.Center);
             _timeText.rectTransform.anchorMin = _timeText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
@@ -92,47 +135,270 @@ namespace FallTower.Gameplay
             _stateText.rectTransform.pivot = new Vector2(0.5f, 1f);
             _stateText.rectTransform.anchoredPosition = new Vector2(0f, -88f);
             _stateText.rectTransform.sizeDelta = new Vector2(500f, 34f);
-
-            _collapse = NewRect("Collapse", root).gameObject;
-            var colRect = (RectTransform)_collapse.transform;
-            colRect.anchorMin = Vector2.zero;
-            colRect.anchorMax = Vector2.one;
-            colRect.offsetMin = Vector2.zero;
-            colRect.offsetMax = Vector2.zero;
-            var colBg = _collapse.AddComponent<Image>();
-            colBg.color = new Color(0.04f, 0.02f, 0.03f, 0.96f);
-            var title = NewText(colRect, "Title", 92f, RustRed, TextAlignmentOptions.Center);
-            title.text = "坠　塔";
-            title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            title.rectTransform.anchoredPosition = new Vector2(0f, 60f);
-            title.rectTransform.sizeDelta = new Vector2(900f, 160f);
-            var sub = NewText(colRect, "Sub", 30f, Parchment, TextAlignmentOptions.Center);
-            sub.text = "沙漏流尽，塔身自上而下合拢——全队被压回塔心（内奸胜，本局判负）";
-            sub.rectTransform.anchorMin = sub.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            sub.rectTransform.anchoredPosition = new Vector2(0f, -60f);
-            sub.rectTransform.sizeDelta = new Vector2(1100f, 90f);
-            _collapse.SetActive(false);
         }
+
+        // 塔身刻度（§17.1）：8 格竖排——层 1（塔顶·玩家起点）在上、第 8 格王座厅在下，符合下行直觉；
+        // 段位 2/2/3（壹段=1-2 层 / 贰段=3-4 层 / 叁段=5-7+王座厅）
+        private void BuildTowerGauge()
+        {
+            var root = (RectTransform)transform;
+            var gauge = NewRect("TowerGauge", root);
+            gauge.anchorMin = gauge.anchorMax = gauge.pivot = new Vector2(1f, 0.5f);
+            gauge.anchoredPosition = new Vector2(-36f, 130f);
+            gauge.sizeDelta = new Vector2(120f, 420f);
+
+            const float markH = 30f, gap = 12f;
+            for (int i = 0; i < 8; i++) // i=0 → 第 1 层（顶部）；i=7 → 王座厅（底部）
+            {
+                int floorNumber = i + 1;
+                float y = -markH * 0.5f - i * (markH + gap); // 顶锚容器，从上往下摆
+                var mark = NewRect("Floor" + floorNumber, gauge);
+                mark.anchorMin = mark.anchorMax = mark.pivot = new Vector2(0.5f, 1f);
+                mark.anchoredPosition = new Vector2(0f, y);
+                mark.sizeDelta = new Vector2(88f, markH);
+                _floorMarks[i] = mark.gameObject.AddComponent<Image>();
+                _floorMarks[i].color = new Color(0.18f, 0.17f, 0.16f, 0.6f);
+                _floorMarks[i].raycastTarget = false;
+
+                var label = NewText(mark, "Label", 20f, Parchment, TextAlignmentOptions.Center);
+                label.text = floorNumber < 8 ? ChineseNumeral(floorNumber) : "王";
+                label.rectTransform.anchorMin = label.rectTransform.anchorMax = label.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                label.rectTransform.anchoredPosition = Vector2.zero;
+                label.rectTransform.sizeDelta = new Vector2(88f, markH);
+                _floorLabels[i] = label;
+
+                // 段位分隔：2|3 层与 4|5 层之间（壹段 1-2 / 贰段 3-4 / 叁段 5-王座）
+                if (floorNumber == 2 || floorNumber == 4)
+                {
+                    var divider = NewRect("TierDivider" + floorNumber, gauge);
+                    divider.anchorMin = divider.anchorMax = divider.pivot = new Vector2(0.5f, 1f);
+                    divider.anchoredPosition = new Vector2(0f, y - markH * 0.5f - gap * 0.5f);
+                    divider.sizeDelta = new Vector2(110f, 2f);
+                    var line = divider.gameObject.AddComponent<Image>();
+                    line.color = new Color(0.55f, 0.45f, 0.25f, 0.5f);
+                    line.raycastTarget = false;
+                }
+            }
+
+            _floorCaption = NewText(gauge, "Caption", 22f, CandleGold, TextAlignmentOptions.Center);
+            _floorCaption.rectTransform.anchorMin = _floorCaption.rectTransform.anchorMax = _floorCaption.rectTransform.pivot = new Vector2(0.5f, 1f);
+            _floorCaption.rectTransform.anchoredPosition = new Vector2(0f, -430f);
+            _floorCaption.rectTransform.sizeDelta = new Vector2(200f, 30f);
+        }
+
+        private static string ChineseNumeral(int n)
+        {
+            switch (n)
+            {
+                case 1: return "一";
+                case 2: return "二";
+                case 3: return "三";
+                case 4: return "四";
+                case 5: return "五";
+                case 6: return "六";
+                default: return "七";
+            }
+        }
+
+        private void BuildTierBanner()
+        {
+            var root = (RectTransform)transform;
+            var banner = NewRect("TierBanner", root);
+            banner.anchorMin = banner.anchorMax = banner.pivot = new Vector2(0.5f, 0.5f);
+            banner.anchoredPosition = new Vector2(0f, 300f);
+            banner.sizeDelta = new Vector2(760f, 96f);
+            var bg = banner.gameObject.AddComponent<Image>();
+            bg.color = new Color(0.04f, 0.03f, 0.04f, 0.55f);
+            bg.raycastTarget = false;
+            var label = NewText(banner, "Label", 54f, CandleGold, TextAlignmentOptions.Center);
+            label.text = "审理又近了一层";
+            label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            label.rectTransform.anchoredPosition = Vector2.zero;
+            label.rectTransform.sizeDelta = new Vector2(760f, 96f);
+            _tierBanner = banner.gameObject.AddComponent<CanvasGroup>();
+            _tierBanner.alpha = 0f;
+            _tierBanner.blocksRaycasts = false;
+            _tierBanner.interactable = false;
+        }
+
+        private void BuildSettle()
+        {
+            var root = (RectTransform)transform;
+            _settle = NewRect("Settle", root).gameObject;
+            var rect = (RectTransform)_settle.transform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            var bg = _settle.AddComponent<Image>();
+            bg.color = new Color(0.04f, 0.02f, 0.03f, 0.96f);
+
+            _settleTitle = NewText(rect, "Title", 88f, RustRed, TextAlignmentOptions.Center);
+            _settleTitle.rectTransform.anchorMin = _settleTitle.rectTransform.anchorMax = _settleTitle.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            _settleTitle.rectTransform.anchoredPosition = new Vector2(0f, 180f);
+            _settleTitle.rectTransform.sizeDelta = new Vector2(1100f, 150f);
+
+            _settleSub = NewText(rect, "Sub", 28f, Parchment, TextAlignmentOptions.Center);
+            _settleSub.rectTransform.anchorMin = _settleSub.rectTransform.anchorMax = _settleSub.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            _settleSub.rectTransform.anchoredPosition = new Vector2(0f, 78f);
+            _settleSub.rectTransform.sizeDelta = new Vector2(1200f, 70f);
+
+            _settleStats = NewText(rect, "Stats", 26f, Parchment, TextAlignmentOptions.Center);
+            _settleStats.rectTransform.anchorMin = _settleStats.rectTransform.anchorMax = _settleStats.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            _settleStats.rectTransform.anchoredPosition = new Vector2(0f, -30f);
+            _settleStats.rectTransform.sizeDelta = new Vector2(900f, 150f);
+
+            var btn = NewButton(rect, "BackButton", "回到主菜单", new Vector2(320f, 64f),
+                new Color(0.24f, 0.16f, 0.12f), () => SceneManager.LoadScene("Boot"));
+            ((RectTransform)btn.transform).anchorMin = ((RectTransform)btn.transform).anchorMax =
+                ((RectTransform)btn.transform).pivot = new Vector2(0.5f, 0.5f);
+            ((RectTransform)btn.transform).anchoredPosition = new Vector2(0f, -150f);
+
+            _settle.SetActive(false);
+        }
+
+        // —— 结算（§17.1 结算画面；坠塔由 Collapsed 事件驱动，胜利由王座厅接线 Job8） ——
+
+        private void ShowSettle(string title, string subtitle)
+        {
+            _settleTitle.text = title;
+            _settleSub.text = subtitle;
+            _settleStats.text = "下行至第 " + SessionFlow.Floor + " 层 · 对局时长 "
+                + SessionFlow.FormatTime(SessionFlow.ElapsedSeconds) + " · 纪要 "
+                + SessionFlow.Chronicle.Count + " 条";
+            _settle.SetActive(true);
+            _settleTimer = 30f; // 超时兜底：挂机不点按钮也回到主菜单
+        }
+
+        private void OnCollapsed()
+        {
+            RefreshStatic();
+            ShowSettle("坠　塔", "沙漏流尽，塔身自上而下合拢——全队被压回塔心（内奸胜，本局判负）");
+        }
+
+        // 王座厅胜利结算（Job8 接线）：BOSS 击杀+撤离仪式完成后由流程层调用
+        public static void ShowVictory(string title, string subtitle)
+        {
+            if (_current != null) _current.ShowSettle(title, subtitle);
+        }
+
+        // —— 每帧 ——
 
         private void Update()
         {
             if (!SessionFlow.Running) return;
+
             bool walking = SessionFlow.ClockWalking;
             float ratio = SessionFlow.InitialSeconds + SessionFlow.DelayCapSeconds > 0f
                 ? Mathf.Clamp01(SessionFlow.Remaining / (SessionFlow.InitialSeconds + SessionFlow.DelayCapSeconds))
                 : 0f;
             _barFill.sizeDelta = new Vector2(640f * ratio, 0f);
-            var fillImg = _barFill.GetComponent<Image>();
-            fillImg.color = walking ? RustRed : GrayStop;
+
+            bool urgent = walking && SessionFlow.Remaining > 0f && SessionFlow.Remaining < PulseBelowSeconds;
+            if (urgent)
+            {
+                // 脉冲闪烁：血锈红↔亮红正弦呼吸（§17.1 低时脉冲）
+                float pulse = (Mathf.Sin(Time.unscaledTime * 5f) + 1f) * 0.5f;
+                _barFillImage.color = Color.Lerp(RustRed, BrightRed, pulse);
+                _timeText.color = Color.Lerp(Parchment, BrightRed, pulse * 0.6f);
+            }
+            else
+            {
+                _barFillImage.color = walking ? RustRed : GrayStop;
+                _timeText.color = walking ? Parchment : GrayStop;
+            }
+
+            if (_heartbeat != null)
+            {
+                if (urgent && !_heartbeat.isPlaying) _heartbeat.Play();
+                if (!urgent && _heartbeat.isPlaying) _heartbeat.Stop();
+            }
 
             _timeText.text = SessionFlow.FormatTime(SessionFlow.Remaining);
-            _timeText.color = walking ? Parchment : GrayStop;
 
-            // 延时到账闪烁
             if (Time.unscaledTime < _flashUntil)
                 _stateText.text = _flashText;
             else
                 _stateText.text = walking ? "" : "塔在等你";
+
+            PollFloor();
+
+            if (_settle.activeSelf && _settleTimer > 0f)
+            {
+                _settleTimer -= Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                if (_settleTimer <= 0f)
+                {
+                    Debug.Log("[Session] 结算超时未确认，自动返回主菜单");
+                    SceneManager.LoadScene("Boot");
+                }
+            }
+
+            if (_bannerTimer > 0f)
+            {
+                _bannerTimer -= Mathf.Min(Time.unscaledDeltaTime, 0.05f); // 钳单帧推进（低帧率 UI 补间红线）
+                const float total = 3f, fade = 0.4f;
+                float alpha;
+                if (_bannerTimer > total - fade) alpha = (total - _bannerTimer) / fade;
+                else if (_bannerTimer < fade) alpha = _bannerTimer / fade;
+                else alpha = 1f;
+                _tierBanner.alpha = Mathf.Clamp01(alpha);
+            }
+            else if (_tierBanner.alpha > 0f)
+            {
+                _tierBanner.alpha = 0f;
+            }
+        }
+
+        private void PollFloor()
+        {
+            int floor = SessionFlow.Floor;
+            if (floor == _lastFloor) return;
+            int tier = SessionFlow.TierOf(floor);
+            if (_lastFloor >= 0 && tier > _lastTier)
+            {
+                _bannerTimer = 3f; // §17.1 段位跃升播报
+                Debug.Log("[Session] 段位跃升：进入" + TierName(tier) + "（审理又近了一层）");
+            }
+            _lastFloor = floor;
+            _lastTier = tier;
+            RefreshTowerGauge();
+        }
+
+        private static string TierName(int tier)
+        {
+            switch (tier)
+            {
+                case 1: return "壹段";
+                case 2: return "贰段";
+                default: return "叁段";
+            }
+        }
+
+        private void RefreshTowerGauge()
+        {
+            int floor = SessionFlow.Floor;
+            for (int i = 0; i < 8; i++)
+            {
+                int floorNumber = i + 1;
+                bool isCurrent = floorNumber == floor;
+                bool isPast = floorNumber < floor;
+                if (isCurrent)
+                {
+                    _floorMarks[i].color = CandleGold;
+                    _floorLabels[i].color = new Color(0.1f, 0.08f, 0.05f);
+                }
+                else
+                {
+                    _floorMarks[i].color = isPast
+                        ? new Color(0.42f, 0.35f, 0.2f, 0.75f)
+                        : new Color(0.18f, 0.17f, 0.16f, 0.6f);
+                    _floorLabels[i].color = isPast
+                        ? new Color(0.62f, 0.54f, 0.38f)
+                        : new Color(0.38f, 0.37f, 0.36f);
+                }
+            }
+            _floorCaption.text = floor >= 8 ? "王座厅"
+                : "第 " + floor + " 层 · " + TierName(SessionFlow.TierOf(floor));
         }
 
         private string _flashText = "";
@@ -144,17 +410,12 @@ namespace FallTower.Gameplay
 
         private void RefreshStatic()
         {
-            if (_collapse != null) _collapse.SetActive(SessionFlow.CollapsedFlag);
+            // 结算画面由事件显式驱动（坠塔/胜利），这里不再翻转显隐
         }
 
         private void OnTimeAdded()
         {
             _flashUntil = Time.unscaledTime + 1.6f;
-        }
-
-        private void OnCollapsed()
-        {
-            RefreshStatic();
         }
 
         // —— 构建辅助（CombatHud 同款口径）——
@@ -202,14 +463,6 @@ namespace FallTower.Gameplay
             text.rectTransform.offsetMin = Vector2.zero;
             text.rectTransform.offsetMax = Vector2.zero;
             return button;
-        }
-
-        private static void Stretch(RectTransform rect, float left, float right, float top, float bottom)
-        {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(left, bottom);
-            rect.offsetMax = new Vector2(-right, -top);
         }
     }
 }

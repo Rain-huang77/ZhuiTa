@@ -29,10 +29,12 @@ namespace FallTower.Gameplay
         // GM 面板/HUD 等观察者显式取用；正式版 NGO 接入后由 IsLocalPlayer 判定取代
         private static PlayerRoleBody _latest;
         public static PlayerRoleBody Latest => _latest;
+        public static event System.Action<PlayerRoleBody> Spawned;
 
         private void Awake()
         {
             _latest = this;
+            Spawned?.Invoke(this);
 
             if (_roles == null || _roles.Length == 0)
             {

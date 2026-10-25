@@ -133,7 +133,7 @@ namespace FallTower.Gameplay
                 float throughRare = common + cfg.blindBoxRarePercent;          // 80
                 float throughEpic = throughRare + cfg.blindBoxEpicPercent;     // 85
                 float throughEmpty = throughEpic + cfg.blindBoxEmptyPercent;   // 95：空盒=文案 10% 精确
-                float roll = Random.value * 100f;
+                float roll = GameRandom.Percent(); // 单一随机源（DEVELOPMENT §2.5；联机期主机权威掷骰）
                 if (roll < common) picked = bundle.pickPool[0];
                 else if (roll < throughRare) picked = bundle.pickPool[1];
                 else if (roll < throughEpic) picked = bundle.pickPool[2];
@@ -180,8 +180,7 @@ namespace FallTower.Gameplay
             if (bundle.weaponPool != null && bundle.weaponPool.Length > 0) outcome.PendingWeaponPick = bundle;
         }
 
-        // Fisher-Yates 抽前 keep 件成新池（原池不动）；TODO：与 E3 盲盒同用 UnityEngine.Random，
-        // 违反 §2.5 单一随机源红线，随联机/存档任务一并迁主机权威随机源
+        // Fisher-Yates 抽前 keep 件成新池（原池不动）；随机走 GameRandom 单一入口（§2.5 红线已收口）
         private static EventDefinition.RewardBundle ShuffleBundle(EventDefinition.RewardBundle src, int keep)
         {
             var copy = new EventDefinition.RewardBundle
@@ -192,7 +191,7 @@ namespace FallTower.Gameplay
             if (copy.pickPool != null && copy.pickPool.Length > keep)
             {
                 var pool = (ItemDefinition[])copy.pickPool.Clone();
-                for (int i = pool.Length - 1; i > 0; i--) { int j = Random.Range(0, i + 1); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+                for (int i = pool.Length - 1; i > 0; i--) { int j = GameRandom.Index(i + 1); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
                 var cut = new ItemDefinition[keep];
                 System.Array.Copy(pool, cut, keep);
                 copy.pickPool = cut;
@@ -201,7 +200,7 @@ namespace FallTower.Gameplay
             else if (copy.weaponPool != null && copy.weaponPool.Length > keep)
             {
                 var pool = (WeaponDefinition[])copy.weaponPool.Clone();
-                for (int i = pool.Length - 1; i > 0; i--) { int j = Random.Range(0, i + 1); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+                for (int i = pool.Length - 1; i > 0; i--) { int j = GameRandom.Index(i + 1); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
                 var cut = new WeaponDefinition[keep];
                 System.Array.Copy(pool, cut, keep);
                 copy.weaponPool = cut;

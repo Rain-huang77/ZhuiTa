@@ -275,11 +275,11 @@ namespace FallTower.Gameplay
                 }
             }
 
-            // 掉落（§8.7 回响币掉落带）——TODO(技术负责人): 掉落随机会影响对局经济，
-            // 正式版必须迁往主机权威的单一随机源（DEVELOPMENT §2.5），灰盒先用引擎随机占位。
+            // 掉落（§8.7 回响币掉落带）——对局经济随机已收口 GameRandom 单一入口（DEVELOPMENT §2.5）；
+            // 联机期由主机权威实现替换 Current，客户端不经此掷骰。
             if (!_isOffspring)
             {
-                int coins = Random.Range(_definition.CoinDropMin, _definition.CoinDropMax + 1);
+                int coins = GameRandom.Range(_definition.CoinDropMin, _definition.CoinDropMax);
                 if (coins > 0) LootDropped?.Invoke(coins);
             }
 

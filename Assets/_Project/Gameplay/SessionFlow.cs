@@ -37,9 +37,20 @@ namespace FallTower.Gameplay
         public static int Floor { get; private set; }
         public static float Remaining { get; private set; }
         public static float DelaysUsed { get; private set; }
+        public static float ElapsedSeconds { get; private set; } // 对局真实时长（休整停表段一并计入）
         public static int RoomsCompletedThisFloor { get; private set; }
         public static bool CollapsedFlag { get; private set; }
         public static float RestRemaining { get; private set; }
+
+        // 段位（§11.1 表 11-1：2/2/3 分段——1-2 层壹段、3-4 层贰段、5-7 层与王座厅叁段）
+        public static int TierOf(int floor)
+        {
+            if (floor <= 2) return 1;
+            if (floor <= 4) return 2;
+            return 3;
+        }
+
+        public static int CurrentTier => TierOf(Floor);
 
         // —— 房间奖励候选（§12.1 房间波次结算时登记，短休整面板三选一消费）——
         public static System.Collections.Generic.List<ItemDefinition> PendingRewards { get; } =
@@ -166,6 +177,7 @@ namespace FallTower.Gameplay
             Floor = FloorOfScene(SceneManager.GetActiveScene().name);
             Remaining = InitialSeconds;
             DelaysUsed = 0f;
+            ElapsedSeconds = 0f;
             RoomsCompletedThisFloor = 0;
             PendingRewards.Clear();
             _chronicle.Clear();
@@ -205,7 +217,7 @@ namespace FallTower.Gameplay
             var bag = new System.Collections.Generic.List<ItemDefinition>(unique);
             for (int i = 0; i < count && bag.Count > 0; i++)
             {
-                int pick = UnityEngine.Random.Range(0, bag.Count);
+                int pick = GameRandom.Index(bag.Count);
                 PendingRewards.Add(bag[pick]);
                 bag.RemoveAt(pick);
             }
@@ -258,6 +270,7 @@ namespace FallTower.Gameplay
         internal static void Tick(float unscaledDt)
         {
             if (!Running || CollapsedFlag) return;
+            ElapsedSeconds += unscaledDt;
             if (Current == Phase.RoomRest || Current == Phase.PlatformRest)
             {
                 RestRemaining -= unscaledDt;
@@ -358,7 +371,7 @@ namespace FallTower.Gameplay
             SetPhase(Phase.Settle);
             Debug.Log("[Session] 沙漏归零——坠塔（内奸胜，单机判负）");
             Collapsed?.Invoke();
-            if (_host != null) _host.BeginCollapseReturn(); // 演出停留后回 Boot（Boot 加载钩子里 EndMatch）
+            // 结算画面（含回主菜单按钮+超时兜底）由 SessionHud 接管；回 Boot 后由场景钩子 EndMatch
         }
 
         // —— 调试/验证口 ——
