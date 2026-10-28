@@ -1,0 +1,597 @@
+fileFormatVersion: 2
+guid: XXMa4yL/UX2GisD9Kz7KSl5JskPobFkdhQcwvQgcCvZPmNkv/0/maxE=
+ModelImporter:
+  serializedVersion: 22361
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    aCLCompressionLevel: 3
+    aCLCurvePrecision: 0.01
+    aCLFastSampleMode: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+    tuanjieGIEnable: 0
+    tuanjieGIGenSDFFactor: 1
+    tuanjieGIGenSDFBias: 0.25
+    tuanjieGIDoubleSidedMode: 0
+    tuanjieGIGenFacetNums: 12
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    totalVerticesCount: 448985
+    totalTrianglesCount: 330853
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  virtualGeometry:
+    virtualGeometry: 0
+    useTransparent: 0
+    setVGForeachMesh: 0
+    isFirstUse: 1
+    virtualGeometrySettings:
+      generateGeometryBuffer: 0
+      surfaceCompensation: 0
+      allMeshUse: 1
+      ignoreSimpleMesh: 0
+      transformScaleState: 0
+      isPossibleOverflow: 0
+      hasBoneData: 0
+      isBoneCountOverflow: 0
+    virtualGeometryPlatformSettings: []
+    selectedVGMeshes:
+    - index: 0
+      meshName: RouteHall_Archway_A
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 1
+      meshName: RouteHall_Archway_B
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 2
+      meshName: RouteHall_Barrel_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 3
+      meshName: RouteHall_Barrel_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 4
+      meshName: RouteHall_Bench_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 5
+      meshName: RouteHall_Bench_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 6
+      meshName: RouteHall_Brazier
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 7
+      meshName: RouteHall_Candelabra_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 8
+      meshName: RouteHall_Candelabra_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 9
+      meshName: RouteHall_Chain_E1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 10
+      meshName: RouteHall_Chain_N1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 11
+      meshName: RouteHall_Chain_N2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 12
+      meshName: RouteHall_Chain_S1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 13
+      meshName: RouteHall_Chain_S2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 14
+      meshName: RouteHall_Chain_W1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 15
+      meshName: RouteHall_Chandelier_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 16
+      meshName: RouteHall_Chandelier_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 17
+      meshName: RouteHall_Chandelier_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 18
+      meshName: RouteHall_Chandelier_4
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 19
+      meshName: RouteHall_Column_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 20
+      meshName: RouteHall_Column_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 21
+      meshName: RouteHall_Floor_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 22
+      meshName: RouteHall_Floor_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 23
+      meshName: RouteHall_Floor_03
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 24
+      meshName: RouteHall_Floor_04
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 25
+      meshName: RouteHall_Floor_05
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 26
+      meshName: RouteHall_Floor_06
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 27
+      meshName: RouteHall_Floor_07
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 28
+      meshName: RouteHall_Floor_08
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 29
+      meshName: RouteHall_Floor_09
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 30
+      meshName: RouteHall_Floor_10
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 31
+      meshName: RouteHall_Floor_11
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 32
+      meshName: RouteHall_Floor_12
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 33
+      meshName: RouteHall_Floor_13
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 34
+      meshName: RouteHall_Floor_14
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 35
+      meshName: RouteHall_Floor_15
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 36
+      meshName: RouteHall_Floor_16
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 37
+      meshName: RouteHall_Statue_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 38
+      meshName: RouteHall_Statue_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 39
+      meshName: RouteHall_Stele_Center
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 40
+      meshName: RouteHall_Stele_East
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 41
+      meshName: RouteHall_Stele_PathA
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 42
+      meshName: RouteHall_Stele_PathB
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 43
+      meshName: RouteHall_Vault_EN
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 44
+      meshName: RouteHall_Vault_ES
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 45
+      meshName: RouteHall_Vault_WN
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 46
+      meshName: RouteHall_Vault_WS
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 47
+      meshName: RouteHall_Wall_E_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 48
+      meshName: RouteHall_Wall_E_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 49
+      meshName: RouteHall_Wall_E_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 50
+      meshName: RouteHall_Wall_N_Mid
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 51
+      meshName: RouteHall_Wall_S_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 52
+      meshName: RouteHall_Wall_S_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 53
+      meshName: RouteHall_Wall_S_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 54
+      meshName: RouteHall_Wall_W_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 55
+      meshName: RouteHall_Wall_W_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 56
+      meshName: RouteHall_Wall_W_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    supportVGMeshes:
+    - index: 0
+      meshName: RouteHall_Archway_A
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 1
+      meshName: RouteHall_Archway_B
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 2
+      meshName: RouteHall_Barrel_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 3
+      meshName: RouteHall_Barrel_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 4
+      meshName: RouteHall_Bench_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 5
+      meshName: RouteHall_Bench_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 6
+      meshName: RouteHall_Brazier
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 7
+      meshName: RouteHall_Candelabra_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 8
+      meshName: RouteHall_Candelabra_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 9
+      meshName: RouteHall_Chain_E1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 10
+      meshName: RouteHall_Chain_N1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 11
+      meshName: RouteHall_Chain_N2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 12
+      meshName: RouteHall_Chain_S1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 13
+      meshName: RouteHall_Chain_S2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 14
+      meshName: RouteHall_Chain_W1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 15
+      meshName: RouteHall_Chandelier_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 16
+      meshName: RouteHall_Chandelier_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 17
+      meshName: RouteHall_Chandelier_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 18
+      meshName: RouteHall_Chandelier_4
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 19
+      meshName: RouteHall_Column_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 20
+      meshName: RouteHall_Column_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 21
+      meshName: RouteHall_Floor_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 22
+      meshName: RouteHall_Floor_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 23
+      meshName: RouteHall_Floor_03
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 24
+      meshName: RouteHall_Floor_04
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 25
+      meshName: RouteHall_Floor_05
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 26
+      meshName: RouteHall_Floor_06
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 27
+      meshName: RouteHall_Floor_07
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 28
+      meshName: RouteHall_Floor_08
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 29
+      meshName: RouteHall_Floor_09
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 30
+      meshName: RouteHall_Floor_10
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 31
+      meshName: RouteHall_Floor_11
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 32
+      meshName: RouteHall_Floor_12
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 33
+      meshName: RouteHall_Floor_13
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 34
+      meshName: RouteHall_Floor_14
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 35
+      meshName: RouteHall_Floor_15
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 36
+      meshName: RouteHall_Floor_16
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 37
+      meshName: RouteHall_Statue_01
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 38
+      meshName: RouteHall_Statue_02
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 39
+      meshName: RouteHall_Stele_Center
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 40
+      meshName: RouteHall_Stele_East
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 41
+      meshName: RouteHall_Stele_PathA
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 42
+      meshName: RouteHall_Stele_PathB
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 43
+      meshName: RouteHall_Vault_EN
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 44
+      meshName: RouteHall_Vault_ES
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 45
+      meshName: RouteHall_Vault_WN
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 46
+      meshName: RouteHall_Vault_WS
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 47
+      meshName: RouteHall_Wall_E_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 48
+      meshName: RouteHall_Wall_E_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 49
+      meshName: RouteHall_Wall_E_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 50
+      meshName: RouteHall_Wall_N_Mid
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 51
+      meshName: RouteHall_Wall_S_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 52
+      meshName: RouteHall_Wall_S_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 53
+      meshName: RouteHall_Wall_S_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 54
+      meshName: RouteHall_Wall_W_1
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 55
+      meshName: RouteHall_Wall_W_2
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 56
+      meshName: RouteHall_Wall_W_3
+      lodLevel: 0
+      meshGeometryBuffer: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  overrideDefaultPose: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    namedPoseList:
+    - name: Default
+      skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    defaultPoseIndex: -1
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
