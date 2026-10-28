@@ -18,6 +18,11 @@ namespace FallTower.UI
         [SerializeField, Range(0f, 0.4f)] private float _faceMargin = 0.12f; // 画面四边留出的木框比例
         [SerializeField, Range(0f, 0.5f)] private float _surfaceLift = 0.2f; // 离牌面浮起（占半厚比例），防 Z-fight
 
+        // Demo 出身池（§20.1 表 20-1）：Demo 限 4 职业——作家/猎人/护士/士兵（覆盖情报/陷阱/续航/战斗），
+        // 下标以 Resources/prisoners.json 为准；StartingKitGranter 的初始装备表同样按这 4 下标接线。
+        // 职业身份属内容口径不走数值表；正式版放开时删掉 Awake 里的此过滤即回全 14 表。
+        private static readonly int[] DemoPrisonerIndices = { 0, 2, 5, 13 };
+
         private void Awake()
         {
             if (_portraits == null || _portraits.Length == 0)
@@ -42,8 +47,14 @@ namespace FallTower.UI
             slots.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x)); // 左→右稳定排序
 
             int total = Mathf.Min(_portraits.Length, CharacterCatalog.Prisoners.Length);
-            var bag = new List<int>(total);
-            for (int i = 0; i < total; i++) bag.Add(i);
+            // Demo 出身池过滤（§20.1）：3 张牌只从 4 个 demo 职业里抽；
+            // 兜底：demo 池异常（下标越界等）时退回全表，保证选人永远可用
+            var bag = new List<int>();
+            foreach (int i in DemoPrisonerIndices)
+                if (i < total) bag.Add(i);
+            if (bag.Count < slots.Count)
+                for (int i = 0; i < total; i++)
+                    if (!bag.Contains(i)) bag.Add(i);
 
             // Fisher-Yates 部分洗牌：前 drawCount 个即抽中（互不重复）
             int drawCount = Mathf.Min(slots.Count, total);

@@ -255,12 +255,10 @@ namespace FallTower.Gameplay
             if (_escaped) return; // 撤离：放弃房间奖励与短休（§5.1 撤离=放弃该房）
             if (_victoryEndsMatch)
             {
-                // 王座厅终局（Job8）：B01 击破即胜利——停表进结算相位，结算画面交 SessionHud（回 Boot 按钮+30s 超时兜底内建）。
-                // ShowSettle 不解锁鼠标（坠塔路径玩家死亡无所谓），胜利必须显式放出光标才能点「回到主菜单」。
-                SessionFlow.BeginVictorySettle();
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-                SessionHud.ShowVictory("王座既空", "锁链巨像轰然跪伏——你踏过断裂的锁链，走向塔外的黎明。");
+                // 王座厅终局（Job10 复刻原型 runThrone/表14-3）：B01 击破→撤离仪式 30s 读条（走表，读条期
+                // 沙漏归零仍坠塔）——读条完成的胜利结算由 SessionFlow.Tick 收尾（ShowVictory+鼠标解锁在那边）。
+                // 玩家此刻已解冻（上方 FreezePlayer(false)+光标锁定），可在读条期内走位。
+                SessionFlow.BeginEvacuation();
                 return;
             }
             SessionFlow.RegisterRoomReward(3);   // §12.1 房间波次完成→登记三选一候选

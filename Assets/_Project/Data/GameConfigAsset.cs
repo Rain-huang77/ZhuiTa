@@ -12,6 +12,7 @@ namespace FallTower.Data
         [Header("沙漏（§1/§20.2 demo 等比缩减）")]
         public float sandglassInitialSeconds = 1080f;   // demo 18 分钟
         public float delayCapSeconds = 180f;            // 延时上限（正式版 360）
+        public float evacuationSeconds = 30f;           // 撤离仪式读条（§14-3 表：BOSS 击破后走表，归零即坠塔）
 
         [Header("休整（§12/§20.2，沙漏停表段）")]
         public float roomRestSeconds = 25f;             // 房间后短休整

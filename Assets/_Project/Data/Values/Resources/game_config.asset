@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sandglassInitialSeconds: 1080
   delayCapSeconds: 180
+  evacuationSeconds: 30
   roomRestSeconds: 25
   platformRestSeconds: 90
   roomsPerFloor: 3

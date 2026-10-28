@@ -61,6 +61,7 @@ namespace FallTower.Data.EditorTools
             var so = new SerializedObject(cfg);
             so.FindProperty("sandglassInitialSeconds").floatValue = 1080f;
             so.FindProperty("delayCapSeconds").floatValue = 180f;
+            so.FindProperty("evacuationSeconds").floatValue = 30f;   // §14-3 撤离仪式读条
             so.FindProperty("roomRestSeconds").floatValue = 25f;
             so.FindProperty("platformRestSeconds").floatValue = 90f;
             so.FindProperty("roomsPerFloor").intValue = 3;       // Job8 扩产（2026-10-28）：每层 3 房

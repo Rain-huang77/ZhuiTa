@@ -29,8 +29,11 @@ namespace FallTower.Gameplay
         public static float DelayCapSeconds = 180f;      // demo 等比延时上限（正式版 +6 分钟 = 360）
         public static float RoomRestSeconds = 25f;       // §20.2 demo 短休 25s
         public static float PlatformRestSeconds = 90f;   // demo 平台休整 90s
+        public static float EvacuationSeconds = 30f;     // §14-3 撤离仪式读条（game_config 注入）——BOSS 击破后走表读条，归零即坠塔
         public static int RoomsPerFloor = 3;             // Job8 扩产（2026-10-28）：每层 3 房（game_config 注入口径同此）
         public static int ForgeUsesPerFloor = 1;         // §12 每名玩家每层 1 次锻造（强化或修复二选一）
+
+        private static float _evacuationElapsed;         // 撤离读条已走时长（Evacuation 相位内累计）
 
         public static Phase Current { get; private set; }
         public static bool Running { get; private set; }
@@ -42,6 +45,7 @@ namespace FallTower.Gameplay
         public static bool PlatformRestDoneThisFloor { get; private set; } // Job8：层末平台休整只在 RestHub 厅发生一次（防重进刷停表）
         public static bool CollapsedFlag { get; private set; }
         public static float RestRemaining { get; private set; }
+        public static float EvacuationRemaining => Mathf.Max(0f, EvacuationSeconds - _evacuationElapsed);
 
         // 段位（§11.1 表 11-1：2/2/3 分段——1-2 层壹段、3-4 层贰段、5-7 层与王座厅叁段）
         public static int TierOf(int floor)
@@ -123,6 +127,7 @@ namespace FallTower.Gameplay
             DelayCapSeconds = cfg.delayCapSeconds;
             RoomRestSeconds = cfg.roomRestSeconds;
             PlatformRestSeconds = cfg.platformRestSeconds;
+            EvacuationSeconds = cfg.evacuationSeconds;
             RoomsPerFloor = cfg.roomsPerFloor;
             ForgeUsesPerFloor = cfg.forgeUsesPerFloor;
             Debug.Log("[Session] 配置注入：沙漏 " + FormatTime(InitialSeconds) + "、延时上限 " + DelayCapSeconds
@@ -214,6 +219,7 @@ namespace FallTower.Gameplay
             ElapsedSeconds = 0f;
             RoomsCompletedThisFloor = 0;
             PlatformRestDoneThisFloor = false;
+            _evacuationElapsed = 0f;
             PendingRewards.Clear();
             _chronicle.Clear();
             _eventUses.Clear(); // 事件每局限次随新对局复位（E7 每局 1 次/R2 每局 2 次）
@@ -321,6 +327,21 @@ namespace FallTower.Gameplay
                     TowerCollapse();
                 }
             }
+            // 撤离仪式（Job10 复刻原型 game.ts runThrone/表14-3）：读条走表——沙漏归零已被上面的
+            // TowerCollapse 收割（坠塔优先于撤离成功，归零之音类手段打不掉撤离仪式）；走完才判 escape 胜利。
+            if (Current == Phase.Evacuation)
+            {
+                _evacuationElapsed += unscaledDt;
+                if (_evacuationElapsed >= EvacuationSeconds)
+                {
+                    LogChronicle("撤离仪式完成——逃离坠塔");
+                    BeginVictorySettle();
+                    Cursor.lockState = CursorLockMode.None;
+                    Cursor.visible = true;
+                    SessionHud.ShowVictory("逃离坠塔",
+                        "王座既空，锁链巨像轰然跪伏。撤离读条走完的刹那，塔门在你身后合拢——黎明刺破塔顶的黑暗。");
+                }
+            }
         }
 
         // 延时来源统一入口（§1.4）：急速清场 +30 / 沙漏碎片 +45 / 回响钟 +90 / 捷径门 +60 / 塔之垂怜 +30
@@ -402,6 +423,16 @@ namespace FallTower.Gameplay
             if (!Running) return;
             SetPhase(Phase.Settle);
             Debug.Log("[Session] 王座既空——胜利结算（停表）");
+        }
+
+        // 撤离仪式（表14-3，原型 game.ts runThrone 复刻 2026-10-28）：BOSS 击破后 30s 读条走表——
+        // 读条期沙漏归零仍是坠塔（ClockWalking 分支收割）；走完才判 escape 胜利（Tick 收尾出结算画面）。
+        public static void BeginEvacuation()
+        {
+            if (!Running || CollapsedFlag) return;
+            _evacuationElapsed = 0f;
+            SetPhase(Phase.Evacuation);
+            Debug.Log("[Session] 撤离仪式读条 " + EvacuationSeconds.ToString("0") + "s（沙漏走表——归零即坠塔）");
         }
 
         // —— 坠塔（§1.6：塔身合拢 → 全队判负 → 内奸胜）——

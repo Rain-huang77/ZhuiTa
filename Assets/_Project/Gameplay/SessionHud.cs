@@ -405,6 +405,9 @@ namespace FallTower.Gameplay
 
         private void OnPhaseChanged(SessionFlow.Phase phase)
         {
+            // 结算画面退场：EndMatch（回 Boot）把相位归 Idle 时收掉面板——否则全屏结算悬浮层
+            // 会一直盖在主菜单上（Job9 当年只验到结算画面本身，从未验证 Boot 侧的退场）。
+            if (phase != SessionFlow.Phase.Settle && _settle.activeSelf) _settle.SetActive(false);
             RefreshStatic();
         }
 
