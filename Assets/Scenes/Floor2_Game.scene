@@ -3503,6 +3503,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pathRooms:
   - {fileID: 11400000, guid: 5d4e584310eaf6d4998c2d026813c32b, type: 2}
+  - {fileID: 11400000, guid: 132e87392e6c947479e24639af765287, type: 2}
+  - {fileID: 11400000, guid: ce29b864bf0872e4a9b18bd00c049e33, type: 2}
   _interactKey: 101
 --- !u!23 &1380445302
 MeshRenderer:

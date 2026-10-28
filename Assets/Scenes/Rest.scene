@@ -6225,6 +6225,7 @@ GameObject:
   - component: {fileID: 1601875201}
   - component: {fileID: 1601875200}
   - component: {fileID: 1601875199}
+  - component: {fileID: 1601875202}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Door_GameReturn
@@ -6285,6 +6286,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1601875202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601875198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13bfe0f5c94b64448a4ba2fcd3a413f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _isReturnDoor: 1
 --- !u!1 &1604901665
 GameObject:
   m_ObjectHideFlags: 0
@@ -6887,6 +6901,7 @@ GameObject:
   - component: {fileID: 1834311368}
   - component: {fileID: 1834311370}
   - component: {fileID: 1834311369}
+  - component: {fileID: 1834311371}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Door_NextLevel
@@ -6949,6 +6964,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 3, z: 2.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1834311371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1834311367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13bfe0f5c94b64448a4ba2fcd3a413f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _isReturnDoor: 0
 --- !u!1 &1858239670
 GameObject:
   m_ObjectHideFlags: 0

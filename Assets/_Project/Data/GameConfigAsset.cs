@@ -17,9 +17,12 @@ namespace FallTower.Data
         public float roomRestSeconds = 25f;             // 房间后短休整
         public float platformRestSeconds = 90f;         // 层末平台休整
 
-        [Header("塔层结构（现矩阵每层 1 房；Job8 扩产改 3）")]
-        public int roomsPerFloor = 1;
+        [Header("塔层结构（Job8 扩产：2026-10-28 起每层 3 房）")]
+        public int roomsPerFloor = 3;
         public int forgeUsesPerFloor = 1;               // §5.7/§12 每名玩家每层锻造次数
+
+        [Header("王座厅（§20.1 demo：3 下行层后进简化王座厅；正式版 7）")]
+        public int floorsBeforeThrone = 3;              // RestHub 下行门路由：第 N 层平台休整后进王座厅
 
         [Header("战斗（§5.1）")]
         public float swiftClearBonusSeconds = 30f;      // 急速清场：2 轮内终局的沙漏奖励

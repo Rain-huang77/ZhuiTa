@@ -17,6 +17,7 @@ namespace FallTower.Gameplay
         [SerializeField] private Transform[] _enemies;
         [SerializeField] private CombatHud _hud;
         [SerializeField] private DropTableAsset _dropTable; // 主题掉落（§8.7 表 8-8；菜单接线）
+        [SerializeField] private bool _victoryEndsMatch;    // 王座厅 BOSS 战（Job8）：战胜即终局结算，跳过房间短休走 ShowVictory
 
         private CombatEngine _engine;
         private PlayerAttributesBody _playerBody;
@@ -252,6 +253,16 @@ namespace FallTower.Gameplay
             if (_hud != null) _hud.Close();
             _finished = true;
             if (_escaped) return; // 撤离：放弃房间奖励与短休（§5.1 撤离=放弃该房）
+            if (_victoryEndsMatch)
+            {
+                // 王座厅终局（Job8）：B01 击破即胜利——停表进结算相位，结算画面交 SessionHud（回 Boot 按钮+30s 超时兜底内建）。
+                // ShowSettle 不解锁鼠标（坠塔路径玩家死亡无所谓），胜利必须显式放出光标才能点「回到主菜单」。
+                SessionFlow.BeginVictorySettle();
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                SessionHud.ShowVictory("王座既空", "锁链巨像轰然跪伏——你踏过断裂的锁链，走向塔外的黎明。");
+                return;
+            }
             SessionFlow.RegisterRoomReward(3);   // §12.1 房间波次完成→登记三选一候选
             SessionFlow.BeginRoomRest();         // 房间波次完成→公共短休整（§12.1；战斗房口径）
         }
@@ -309,7 +320,7 @@ namespace FallTower.Gameplay
                 _hud.ShowResult(false, _engine.Round, _totalTaken, false, true); // 撤离：专属文案与"继续"按钮（无奖励路径）
             else
             {
-                SessionFlow.LogChronicle("房" + (SessionFlow.RoomsCompletedThisFloor + 1) + "：战斗（"
+                SessionFlow.LogChronicle((_victoryEndsMatch ? "王座厅" : "房" + (SessionFlow.RoomsCompletedThisFloor + 1)) + "：战斗（"
                     + string.Join("、", enemyNames) + "）" + (victory ? "胜" : "负")); // §17.1 纪要碑
                 _hud.ShowResult(victory, _engine.Round, _totalTaken, _engine.SwiftClear);
                 _hud.Log(victory ? "战斗胜利" : "你倒下了");

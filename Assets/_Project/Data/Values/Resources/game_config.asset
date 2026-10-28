@@ -16,7 +16,7 @@ MonoBehaviour:
   delayCapSeconds: 180
   roomRestSeconds: 25
   platformRestSeconds: 90
-  roomsPerFloor: 1
+  roomsPerFloor: 3
   forgeUsesPerFloor: 1
   swiftClearBonusSeconds: 30
   routeStoneVagueMinWit: 4

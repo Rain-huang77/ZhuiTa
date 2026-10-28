@@ -80,6 +80,27 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Rest.scene
     guid: 9f0b06a0f72f85b478fba7a3866248c5
+  - enabled: 1
+    path: Assets/Scenes/Room2.scene
+    guid: 0915a6d6870f8674bb761b09d11f84ea
+  - enabled: 1
+    path: Assets/Scenes/Room3.scene
+    guid: c4808aff3f2215d4ea3441e718010bae
+  - enabled: 1
+    path: Assets/Scenes/Floor2_Room2.scene
+    guid: 1021e3eff97e51847b22b31dd7abc199
+  - enabled: 1
+    path: Assets/Scenes/Floor2_Room3.scene
+    guid: 067cff70681245a4f967c7bd2880d3b2
+  - enabled: 1
+    path: Assets/Scenes/Floor3_Room2.scene
+    guid: 93b9870abf3b12d4ca02591efe0eb4d8
+  - enabled: 1
+    path: Assets/Scenes/Floor3_Room3.scene
+    guid: 6fec41186a58b054bbe93e02853592e4
+  - enabled: 1
+    path: Assets/Scenes/ThroneHall.scene
+    guid: d7c9adc8c3ba0f644ae5563c42624bbc
   m_BuildProfiles: []
   m_configObjects: {}
   m_SlimFeaturesWeixinMiniGame:

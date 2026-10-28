@@ -63,7 +63,8 @@ namespace FallTower.Data.EditorTools
             so.FindProperty("delayCapSeconds").floatValue = 180f;
             so.FindProperty("roomRestSeconds").floatValue = 25f;
             so.FindProperty("platformRestSeconds").floatValue = 90f;
-            so.FindProperty("roomsPerFloor").intValue = 1;
+            so.FindProperty("roomsPerFloor").intValue = 3;       // Job8 扩产（2026-10-28）：每层 3 房
+            so.FindProperty("floorsBeforeThrone").intValue = 3;   // §20.1 demo：3 下行层后进王座厅（正式版 7）
             so.FindProperty("forgeUsesPerFloor").intValue = 1;
             so.FindProperty("swiftClearBonusSeconds").floatValue = 30f;
             so.FindProperty("routeStoneVagueMinWit").intValue = 4;

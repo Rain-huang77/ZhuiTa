@@ -29,7 +29,7 @@ namespace FallTower.Gameplay
         public static float DelayCapSeconds = 180f;      // demo 等比延时上限（正式版 +6 分钟 = 360）
         public static float RoomRestSeconds = 25f;       // §20.2 demo 短休 25s
         public static float PlatformRestSeconds = 90f;   // demo 平台休整 90s
-        public static int RoomsPerFloor = 1;             // 现场景矩阵每层 1 房；Job8 扩产 3 房后改 3
+        public static int RoomsPerFloor = 3;             // Job8 扩产（2026-10-28）：每层 3 房（game_config 注入口径同此）
         public static int ForgeUsesPerFloor = 1;         // §12 每名玩家每层 1 次锻造（强化或修复二选一）
 
         public static Phase Current { get; private set; }
@@ -39,6 +39,7 @@ namespace FallTower.Gameplay
         public static float DelaysUsed { get; private set; }
         public static float ElapsedSeconds { get; private set; } // 对局真实时长（休整停表段一并计入）
         public static int RoomsCompletedThisFloor { get; private set; }
+        public static bool PlatformRestDoneThisFloor { get; private set; } // Job8：层末平台休整只在 RestHub 厅发生一次（防重进刷停表）
         public static bool CollapsedFlag { get; private set; }
         public static float RestRemaining { get; private set; }
 
@@ -143,14 +144,46 @@ namespace FallTower.Gameplay
             {
                 Floor = floor;
                 RoomsCompletedThisFloor = 0;
+                PlatformRestDoneThisFloor = false;
                 ResetForge(); // 锻造权每层恢复（§12 每名玩家每层 1 次）
                 var attrBody = PlayerAttributesBody.Latest;
                 if (attrBody != null) attrBody.BeginNewLayer(); // 短休恢复资格随新层恢复、不结转（§12.2）
-                LogChronicle("下行至第 " + floor + " 层");
-                Debug.Log("[Session] 下行至第 " + floor + " 层（短休恢复资格/锻造权已恢复）");
+                LogChronicle(floor >= ThroneFloor ? "踏入王座厅——锁链的巨像在王座上醒来" : "下行至第 " + floor + " 层");
+                Debug.Log(floor >= ThroneFloor
+                    ? "[Session] 踏入王座厅（塔顶，叁段）"
+                    : "[Session] 下行至第 " + floor + " 层（短休恢复资格/锻造权已恢复）");
             }
-            bool isRoom = name == "Room" || name.EndsWith("_Room", StringComparison.OrdinalIgnoreCase) || name.Contains("SampleScene");
-            SetPhase(isRoom ? Phase.Explore : Phase.RouteHall);
+            if (name == ThroneSceneName)
+            {
+                SetPhase(Phase.ThroneHall);
+                return;
+            }
+            if (name == RestSceneName)
+            {
+                // 层末平台休整厅（Job8，2026-10-28）：本层房间数已毕且未休整过 → 进厅即平台休整
+                // （RestPanel 在厅内弹出，纪要/重分配/锻造就地可用）；已休整过则照常走表，防重进刷停表
+                if (RoomsCompletedThisFloor >= RoomsPerFloor && !PlatformRestDoneThisFloor)
+                {
+                    PlatformRestDoneThisFloor = true;
+                    BeginPlatformRest();
+                }
+                else SetPhase(Phase.RouteHall);
+                return;
+            }
+            SetPhase(IsRoomScene(name) ? Phase.Explore : Phase.RouteHall);
+        }
+
+        // 场景身份口径（同 IsOutOfMatch 的硬编码先例；改名需连场景与 RestDownRouter 一起改）
+        public const string ThroneSceneName = "ThroneHall";  // 王座厅（FloorOfScene 记第 8 层）
+        private const string RestSceneName = "Rest";         // 平台休整厅（RestHub）
+        public const int ThroneFloor = 8;                     // HUD 塔身刻度顶格；叁段（5-7 层与王座）
+
+        // Job8 场景矩阵扩产后的房间名口径：Room/Room2/Room3（F1 不带层前缀）、FloorN_Room/Room2/Room3、支线 SampleScene 系
+        private static bool IsRoomScene(string sceneName)
+        {
+            return sceneName.StartsWith("Room", StringComparison.Ordinal)
+                || sceneName.Contains("_Room")
+                || sceneName.Contains("SampleScene");
         }
 
         private static bool IsOutOfMatch(string sceneName)
@@ -160,6 +193,7 @@ namespace FallTower.Gameplay
 
         private static int FloorOfScene(string sceneName)
         {
+            if (sceneName == ThroneSceneName) return ThroneFloor; // 王座厅=第 8 层（HUD 塔身刻度顶格；叁段含王座）
             if (sceneName.StartsWith("Floor") && sceneName.Length > 5)
             {
                 int underscore = sceneName.IndexOf('_');
@@ -179,6 +213,7 @@ namespace FallTower.Gameplay
             DelaysUsed = 0f;
             ElapsedSeconds = 0f;
             RoomsCompletedThisFloor = 0;
+            PlatformRestDoneThisFloor = false;
             PendingRewards.Clear();
             _chronicle.Clear();
             _eventUses.Clear(); // 事件每局限次随新对局复位（E7 每局 1 次/R2 每局 2 次）
@@ -347,11 +382,8 @@ namespace FallTower.Gameplay
             if (Current == Phase.RoomRest)
             {
                 RoomsCompletedThisFloor++;
-                if (RoomsCompletedThisFloor >= RoomsPerFloor)
-                {
-                    BeginPlatformRest(); // 层末平台休整（现矩阵每层 1 房即触发；Job8 扩产后 3 房触发）
-                    return;
-                }
+                // Job8（2026-10-28）：层末平台休整不再在房间内自动链入——移师 RestHub 厅：
+                // 第 3 房短休结束回探索，玩家出东门进 Rest 厅，OnSceneLoaded 检层毕即 BeginPlatformRest。
             }
             SetPhase(Phase.Explore);
             Debug.Log("[Session] 休整结束，恢复走表");
@@ -361,6 +393,15 @@ namespace FallTower.Gameplay
         {
             RestRemaining = 0f;
             EndRest();
+        }
+
+        // 王座厅胜利（B01 击破，Job8）：停表进结算相位；结算画面由 SessionHud.ShowVictory 接管
+        // （统计/回 Boot 按钮/30s 超时兜底均内建；回 Boot 后由场景钩子 EndMatch 收尾）
+        public static void BeginVictorySettle()
+        {
+            if (!Running) return;
+            SetPhase(Phase.Settle);
+            Debug.Log("[Session] 王座既空——胜利结算（停表）");
         }
 
         // —— 坠塔（§1.6：塔身合拢 → 全队判负 → 内奸胜）——

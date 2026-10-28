@@ -59,7 +59,8 @@ namespace FallTower.Data.EditorTools
 
             var open = EditorSceneManager.OpenScene("Assets/Scenes/Room.scene", OpenSceneMode.Single);
             Debug.Log("[EventAuthoring] 完成：事件资产 " + count + " 件（Data/Values/Events）；"
-                + "战斗房 B1/B4/B5 与奖励房 R1 已接 RoomEvent；4 个选路大厅已立侦读石碑；"
+                + "战斗房 B1/B4/B5 与奖励房 R1 已接 RoomEvent；"
+                + "选路大厅石碑归「生成场景矩阵扩产」（Job8 三房定表）；"
                 + "验证陈列房 " + GalleryScenePath + " 就绪（12 非战斗事件；已进构建列表便于运行时验证，发布前手动关闭）。");
         }
 
@@ -381,11 +382,8 @@ namespace FallTower.Data.EditorTools
             EnsureEventPedestal("EventPedestal_Armory", new Vector3(0f, 0.5f, 2.0f), ev["R1"]);
             SaveOpen("Floor4_Room");
 
-            // 选路大厅石碑：Game/Floor2~4_Game 中央立侦读石碑，报本层房间事件（§11.3）
-            WireRouteStone("Assets/Scenes/Game.scene", ev["B1"]);
-            WireRouteStone("Assets/Scenes/Floor2_Game.scene", ev["B4"]);
-            WireRouteStone("Assets/Scenes/Floor3_Game.scene", ev["B5"]);
-            WireRouteStone("Assets/Scenes/Floor4_Game.scene", ev["R1"]);
+            // 选路大厅石碑接线已移交 SceneMatrixAuthoring（Job8 扩产，2026-10-28）：
+            // 石碑 _pathRooms=每层三房定表，重跑本菜单不再触碰大厅，防止把 3 房数组刷回单房。
         }
 
         private static void SaveOpen(string label)
@@ -394,48 +392,6 @@ namespace FallTower.Data.EditorTools
             EditorSceneManager.MarkSceneDirty(sc);
             EditorSceneManager.SaveScene(sc);
             Debug.Log("[EventAuthoring] " + label + " 接线完成并保存");
-        }
-
-        private static void WireRouteStone(string scenePath, EventDefinition floorEvent)
-        {
-            EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-            var sc = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-
-            var stone = GameObject.Find("Stone_Reader");
-            if (stone == null)
-            {
-                stone = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                stone.name = "Stone_Reader";
-                Object.DestroyImmediate(stone.GetComponent<Collider>());
-                stone.transform.position = new Vector3(0f, 0.9f, 0f);
-                stone.transform.localScale = new Vector3(0.7f, 1.8f, 0.5f);
-                var mat = AssetDatabase.LoadAssetAtPath<Material>(MaterialDir + "/MatDemoRouteStone.mat");
-                if (mat == null)
-                {
-                    mat = new Material(Shader.Find("Standard"));
-                    mat.color = new Color(0.40f, 0.38f, 0.36f);
-                    AssetDatabase.CreateAsset(mat, MaterialDir + "/MatDemoRouteStone.mat");
-                }
-                stone.GetComponent<Renderer>().sharedMaterial = mat;
-
-                var trigger = new GameObject("ReaderTrigger");
-                trigger.transform.SetParent(stone.transform, false);
-                var box = trigger.AddComponent<BoxCollider>();
-                box.isTrigger = true;
-                box.size = new Vector3(4.4f, 3f, 4f); // 世界 3×2.2m 判定圈
-            }
-
-            var route = stone.GetComponent<RouteStone>();
-            if (route == null) route = stone.AddComponent<RouteStone>();
-            var so = new SerializedObject(route);
-            var rooms = so.FindProperty("_pathRooms");
-            rooms.arraySize = 1;
-            rooms.GetArrayElementAtIndex(0).objectReferenceValue = floorEvent;
-            so.ApplyModifiedPropertiesWithoutUndo();
-
-            EditorSceneManager.MarkSceneDirty(sc);
-            EditorSceneManager.SaveScene(sc);
-            Debug.Log("[EventAuthoring] " + scenePath + " 侦读石碑就位（简报=" + floorEvent.EventId + "）");
         }
 
         private static CombatEncounter EnsureCombatEncounter(string name, Vector3 pos, Transform enemy, string monsterAssetName)
