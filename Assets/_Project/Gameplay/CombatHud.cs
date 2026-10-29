@@ -322,6 +322,7 @@ namespace FallTower.Gameplay
             _status.rectTransform.sizeDelta = new Vector2(380f, 260f);
 
             _log = NewText(root, "Log", 24f, Parchment, TextAlignmentOptions.Left);
+            _log.overflowMode = TextOverflowModes.Ellipsis; // 战斗日志防溢出
             _log.rectTransform.anchorMin = _log.rectTransform.anchorMax = new Vector2(1f, 0.5f);
             _log.rectTransform.pivot = new Vector2(1f, 0.5f);
             _log.rectTransform.anchoredPosition = new Vector2(-24f, 0f);

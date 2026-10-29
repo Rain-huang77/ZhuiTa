@@ -300,6 +300,7 @@ namespace FallTower.Gameplay
 
             var l1 = NewText(rect, "L1", 27f, ParchmentColor, TextAlignmentOptions.Left);
             l1.text = line1;
+            l1.overflowMode = TextOverflowModes.Ellipsis; // 长方案+门槛文字防溢出
             l1.rectTransform.anchorMin = new Vector2(0f, 0.5f);
             l1.rectTransform.anchorMax = new Vector2(1f, 1f);
             l1.rectTransform.offsetMin = new Vector2(20f, 0f);
@@ -307,6 +308,7 @@ namespace FallTower.Gameplay
 
             var l2 = NewText(rect, "L2", 21f, new Color(0.62f, 0.58f, 0.52f), TextAlignmentOptions.Left);
             l2.text = line2;
+            l2.overflowMode = TextOverflowModes.Ellipsis; // 长代价文字防溢出
             l2.rectTransform.anchorMin = new Vector2(0f, 0f);
             l2.rectTransform.anchorMax = new Vector2(1f, 0.5f);
             l2.rectTransform.offsetMin = new Vector2(20f, 6f);

@@ -100,6 +100,7 @@ namespace FallTower.Gameplay
 
             _chronicle = NewText(rootRect, "Chronicle", 22f, new Color(0.62f, 0.58f, 0.52f), TextAlignmentOptions.Left);
             Stretch(_chronicle.rectTransform, 30f, 30f, 550f, 130f);
+            _chronicle.overflowMode = TextOverflowModes.Ellipsis; // 纪要过多时截断（2026-10-29 用户报文字遮挡）
 
             _redist = NewRect("Redist", rootRect);
             _redist.anchorMin = _redist.anchorMax = new Vector2(0.5f, 1f);
@@ -282,8 +283,11 @@ namespace FallTower.Gameplay
         {
             var sb = new System.Text.StringBuilder();
             int lastFloor = -1;
-            foreach (var e in SessionFlow.Chronicle)
+            var all = SessionFlow.Chronicle;
+            int start = Mathf.Max(0, all.Count - 12); // 只显示最近 12 条（防文本溢出遮挡下方按钮）
+            for (int i = start; i < all.Count; i++)
             {
+                var e = all[i];
                 if (e.Floor != lastFloor) { if (lastFloor != -1) sb.Append('\n'); sb.Append("— 第 ").Append(e.Floor).Append(" 层 —\n"); lastFloor = e.Floor; }
                 sb.Append("· ").Append(e.Text).Append("（").Append(e.Timestamp).Append("）\n");
             }

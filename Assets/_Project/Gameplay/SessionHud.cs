@@ -247,6 +247,9 @@ namespace FallTower.Gameplay
             label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             label.rectTransform.anchoredPosition = Vector2.zero;
             label.rectTransform.sizeDelta = new Vector2(760f, 96f);
+            label.enableAutoSizing = true; // 长文本（楼层+段位播报合并）自动缩字号防溢出
+            label.fontSizeMin = 28f;
+            label.fontSizeMax = 54f;
             _tierBannerText = label;
             _tierBanner = banner.gameObject.AddComponent<CanvasGroup>();
             _tierBanner.alpha = 0f;
