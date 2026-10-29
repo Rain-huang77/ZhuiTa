@@ -22,6 +22,16 @@
       },
       "url": "https://packages.tuanjie.cn"
     },
+    "cn.tuanjie.create.ui": {
+      "version": "file:../.codely-cli/extensions/TJUIBuilder/Packages/cn.tuanjie.create.ui",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0",
+        "com.unity.textmeshpro": "3.0.9",
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+      }
+    },
     "cn.unity.uos.launcher": {
       "version": "https://cnb.cool/unity/uos/UOSLauncher.git",
       "depth": 0,

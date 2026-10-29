@@ -411,6 +411,9 @@ namespace FallTower.Gameplay
                     visual.localRotation = Quaternion.Euler(90f, 0f, 0f); // 放倒
                     visual.localPosition = new Vector3(0f, 0.15f, 0f);
                 }
+                // 真实模型敌人（Job8 换装）死亡即关闭碰撞体——尸体不得变成堵门的实体墙
+                // （2026-10-28 用户实测：第二层怪房击败守门石像卫后，2.17m 宽尸体碰撞箱挡住去东门的走线）
+                foreach (var col in body.GetComponentsInChildren<Collider>(true)) col.enabled = false;
                 _flattened[i] = true;
             }
         }
