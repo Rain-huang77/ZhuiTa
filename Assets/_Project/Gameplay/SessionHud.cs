@@ -315,6 +315,12 @@ namespace FallTower.Gameplay
             if (_current != null) _current.ShowSettle(title, subtitle);
         }
 
+        // 单机玩家死亡判负结算（Job10 补）：同域两项归零后由流程层调用
+        public static void ShowDefeat(string title, string subtitle)
+        {
+            if (_current != null) _current.ShowSettle(title, subtitle);
+        }
+
         // —— 每帧 ——
 
         private void Update()

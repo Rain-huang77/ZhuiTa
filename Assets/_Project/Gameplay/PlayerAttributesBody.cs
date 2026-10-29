@@ -114,11 +114,13 @@ namespace FallTower.Gameplay
         public void BeginNewLayer() => _attributes?.BeginNewLayer();
 
         // 死亡（§4.1 同域两项归零）：停用移动控制即"倒下"灰盒表现；
+        // 单机判负结算（Job10 补，原型 outcome=allLoyalDead 同口径）：停表出判负画面（回主菜单）。
         // 塔魂观战、装备掉落（§附录 A"死了会怎样"）待正式流程接入。
         private void HandleDied()
         {
             if (_fps != null) _fps.enabled = false;
             Debug.Log("[Attributes] 玩家倒下：同域两项属性归零（正式版转塔魂观战流程）");
+            SessionFlow.OnLocalPlayerDied(); // 判负结算（停表+判负画面+光标解锁）——死亡必须有出路
             Died?.Invoke();
         }
     }

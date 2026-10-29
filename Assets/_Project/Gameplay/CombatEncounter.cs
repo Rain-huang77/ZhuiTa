@@ -244,7 +244,13 @@ namespace FallTower.Gameplay
         public void ContinueAfterCombat()
         {
             if (_engine == null || !_engine.IsOver) return;
-            if (_playerUnit != null && !_playerUnit.IsAlive) return; // 倒下：保持停用（HandleDied 已锁移动）
+            if (_playerUnit != null && !_playerUnit.IsAlive)
+            {
+                // 倒下（Job10 补）：判负结算已由 HandleDied→SessionFlow.OnLocalPlayerDied 触发，
+                // 但战斗 HUD（更高 Canvas）盖在其上——此处关闭战斗 UI 让判负画面可见，并有出路
+                _hud.Close();
+                return; // 保持停用（HandleDied 已锁移动）
+            }
             FreezePlayer(false);
             HideSceneHud(false);
             Cursor.lockState = CursorLockMode.Locked;

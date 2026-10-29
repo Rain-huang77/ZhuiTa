@@ -425,6 +425,20 @@ namespace FallTower.Gameplay
             Debug.Log("[Session] 王座既空——胜利结算（停表）");
         }
 
+        // 玩家死亡判负（Job10 补，原型 game.ts outcome=allLoyalDead 同口径）：同域两项归零后
+        // 单机无队友可续——停表进结算相位出判负画面。此前死亡只停用 FPC：玩家冻结在原地、
+        // 光标锁定、战斗内则卡在败北面板，无任何出路（2026-10-29 用户实测）。
+        // 联机版按存活人数分流转（有人可续=观战/救援；全灭=此结算），阶段 2 接管。
+        public static void OnLocalPlayerDied()
+        {
+            if (!Running || CollapsedFlag) return;
+            SetPhase(Phase.Settle);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            SessionHud.ShowDefeat("全　灭", "同域两项归零——你倒在塔的黑暗里，再没有站起来。（单机判负）");
+            Debug.Log("[Session] 玩家倒下——判负结算（停表，出判负画面）");
+        }
+
         // 撤离仪式（表14-3，原型 game.ts runThrone 复刻 2026-10-28）：BOSS 击破后 30s 读条走表——
         // 读条期沙漏归零仍是坠塔（ClockWalking 分支收割）；走完才判 escape 胜利（Tick 收尾出结算画面）。
         public static void BeginEvacuation()
