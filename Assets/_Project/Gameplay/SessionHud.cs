@@ -35,7 +35,9 @@ namespace FallTower.Gameplay
         private int _lastTier;
 
         private CanvasGroup _tierBanner;
+        private TMP_Text _tierBannerText;
         private float _bannerTimer;
+        private float _bannerTotal;
 
         private GameObject _settle;
         private TMP_Text _settleTitle;
@@ -90,7 +92,10 @@ namespace FallTower.Gameplay
             SessionFlow.PhaseChanged += OnPhaseChanged;
             SessionFlow.TimeAdded += OnTimeAdded;
             SessionFlow.Collapsed += OnCollapsed;
+            SceneManager.sceneLoaded += OnSceneLoadedForFloorBanner;
             RefreshStatic();
+            // 首个房间也播楼层横幅（sceneLoaded 订阅晚于首场景，Awake 直调补一次）
+            OnSceneLoadedForFloorBanner(SceneManager.GetActiveScene(), LoadSceneMode.Single);
         }
 
         private void OnDestroy()
@@ -99,6 +104,32 @@ namespace FallTower.Gameplay
             SessionFlow.PhaseChanged -= OnPhaseChanged;
             SessionFlow.TimeAdded -= OnTimeAdded;
             SessionFlow.Collapsed -= OnCollapsed;
+            SceneManager.sceneLoaded -= OnSceneLoadedForFloorBanner;
+        }
+
+        // 楼层横幅（2026-10-28 用户要求：楼层提示不常驻，进房播 2s 后消失；段位跃升复用同横幅）
+        private void OnSceneLoadedForFloorBanner(Scene scene, LoadSceneMode mode)
+        {
+            if (mode != LoadSceneMode.Single) return;
+            var name = scene.name;
+            if (name == "Boot" || name == "Lobby") return; // 局外不播
+            // 旧场景常驻楼层标签（TowerSceneUI 冻结不可改）：运行时隐藏——楼层提示统一走横幅
+            var towerUi = FindObjectOfType<TowerSceneUI>();
+            if (towerUi != null && towerUi.roomLabel != null) towerUi.roomLabel.gameObject.SetActive(false);
+            if (!SessionFlow.Running) return;
+            ShowBanner(FloorCaptionText(SessionFlow.Floor), 2f);
+        }
+
+        private void ShowBanner(string text, float seconds)
+        {
+            _tierBannerText.text = text;
+            _bannerTimer = seconds;
+            _bannerTotal = seconds;
+        }
+
+        private static string FloorCaptionText(int floor)
+        {
+            return floor >= SessionFlow.ThroneFloor ? "王座厅" : "第 " + floor + " 层 · " + TierName(SessionFlow.TierOf(floor));
         }
 
         // —— 构建 ——
@@ -184,6 +215,7 @@ namespace FallTower.Gameplay
             _floorCaption.rectTransform.anchorMin = _floorCaption.rectTransform.anchorMax = _floorCaption.rectTransform.pivot = new Vector2(0.5f, 1f);
             _floorCaption.rectTransform.anchoredPosition = new Vector2(0f, -430f);
             _floorCaption.rectTransform.sizeDelta = new Vector2(200f, 30f);
+            _floorCaption.gameObject.SetActive(false); // 楼层提示不常驻（2026-10-28 用户要求：进房横幅 2s 后消失）
         }
 
         private static string ChineseNumeral(int n)
@@ -215,6 +247,7 @@ namespace FallTower.Gameplay
             label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             label.rectTransform.anchoredPosition = Vector2.zero;
             label.rectTransform.sizeDelta = new Vector2(760f, 96f);
+            _tierBannerText = label;
             _tierBanner = banner.gameObject.AddComponent<CanvasGroup>();
             _tierBanner.alpha = 0f;
             _tierBanner.blocksRaycasts = false;
@@ -336,7 +369,8 @@ namespace FallTower.Gameplay
             if (_bannerTimer > 0f)
             {
                 _bannerTimer -= Mathf.Min(Time.unscaledDeltaTime, 0.05f); // 钳单帧推进（低帧率 UI 补间红线）
-                const float total = 3f, fade = 0.4f;
+                float total = _bannerTotal > 0f ? _bannerTotal : 3f;
+                const float fade = 0.4f;
                 float alpha;
                 if (_bannerTimer > total - fade) alpha = (total - _bannerTimer) / fade;
                 else if (_bannerTimer < fade) alpha = _bannerTimer / fade;
@@ -356,7 +390,7 @@ namespace FallTower.Gameplay
             int tier = SessionFlow.TierOf(floor);
             if (_lastFloor >= 0 && tier > _lastTier)
             {
-                _bannerTimer = 3f; // §17.1 段位跃升播报
+                ShowBanner(FloorCaptionText(floor) + "｜审理又近了一层", 3f); // §17.1 段位跃升播报（并入楼层横幅）
                 Debug.Log("[Session] 段位跃升：进入" + TierName(tier) + "（审理又近了一层）");
             }
             _lastFloor = floor;

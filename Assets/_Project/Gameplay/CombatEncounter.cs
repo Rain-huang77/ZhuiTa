@@ -23,7 +23,6 @@ namespace FallTower.Gameplay
         private PlayerAttributesBody _playerBody;
         private Combatant _playerUnit;
         private EnemyCombatTraits _traits;
-        private TowerSceneUI _hiddenSceneUi;
         private ExplorationCountdown _hiddenCountdown;
         private readonly List<Combatant> _units = new List<Combatant>();
         private readonly List<Transform> _enemyBodies = new List<Transform>();
@@ -414,8 +413,57 @@ namespace FallTower.Gameplay
                 // 真实模型敌人（Job8 换装）死亡即关闭碰撞体——尸体不得变成堵门的实体墙
                 // （2026-10-28 用户实测：第二层怪房击败守门石像卫后，2.17m 宽尸体碰撞箱挡住去东门的走线）
                 foreach (var col in body.GetComponentsInChildren<Collider>(true)) col.enabled = false;
+                // 死亡消散（2026-10-28 用户要求：打死的怪不留在场上）——尸体淡出下沉后销毁
+                StartCoroutine(Dissipate(body));
                 _flattened[i] = true;
             }
+        }
+
+        // 死亡消散：材质实例化转 Fade → 淡出+缓缓下沉 → 销毁尸体。世界空间血条一并隐藏。
+        private System.Collections.IEnumerator Dissipate(Transform body)
+        {
+            yield return new WaitForSeconds(0.35f); // 击杀反馈：尸体短暂停留
+            if (body == null) yield break;
+            foreach (var cv in body.GetComponentsInChildren<Canvas>(true)) cv.gameObject.SetActive(false); // 血条先隐
+            var renderers = body.GetComponentsInChildren<Renderer>(true);
+            foreach (var r in renderers)
+            {
+                if (r == null) continue;
+                var mats = r.materials; // 实例化（不污染共享材质）
+                for (int m = 0; m < mats.Length; m++)
+                {
+                    var mat = mats[m];
+                    if (mat == null || !mat.HasProperty("_Color")) continue;
+                    mat.SetFloat("_Mode", 2f); // Fade
+                    mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                    mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                    mat.SetInt("_ZWrite", 0);
+                    mat.DisableKeyword("_ALPHATEST_ON");
+                    mat.EnableKeyword("_ALPHABLEND_ON");
+                    mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+                }
+            }
+            float t = 0f;
+            const float dur = 1.1f;
+            while (t < dur && body != null)
+            {
+                t += Time.unscaledDeltaTime;
+                var k = Mathf.Clamp01(t / dur);
+                foreach (var r in renderers)
+                {
+                    if (r == null) continue;
+                    foreach (var mat in r.materials)
+                    {
+                        if (mat == null || !mat.HasProperty("_Color")) continue;
+                        var c = mat.color;
+                        c.a = 1f - k;
+                        mat.color = c;
+                    }
+                }
+                body.position += Vector3.down * (Time.unscaledDeltaTime * 0.5f); // 缓缓下沉
+                yield return null;
+            }
+            if (body != null) Destroy(body.gameObject); // 消散完毕，尸体出場
         }
 
         private void DisableRealtimeAi(Transform body)
@@ -424,22 +472,18 @@ namespace FallTower.Gameplay
             if (ai != null && ai.enabled) ai.enabled = false; // 回合制接管，实时追击退位
         }
 
-        // 战斗期间隐藏场景 HUD（楼层标签 + 旧场景倒计时）：回合制是停表时刻，
-        // 旧倒计时本就不该继续走（正式停表归沙漏系统）；不隐藏会与战斗 UI 叠压（RoomLabel 锚 0.72 高度）。
+        // 战斗期间隐藏场景 HUD（旧场景倒计时）：回合制是停表时刻，旧倒计时本就不该继续走。
+        // roomLabel 不再由本类翻转——楼层提示已统一为进房横幅（SessionHud，2026-10-28 用户要求），
+        // 常驻标签在场景加载时由 SessionHud 隐藏，战斗结束后也不恢复。
         private void HideSceneHud(bool hide)
         {
             if (hide)
             {
-                if (_hiddenSceneUi == null) _hiddenSceneUi = FindObjectOfType<TowerSceneUI>();
                 if (_hiddenCountdown == null) _hiddenCountdown = FindObjectOfType<ExplorationCountdown>();
-                if (_hiddenSceneUi != null && _hiddenSceneUi.roomLabel != null)
-                    _hiddenSceneUi.roomLabel.gameObject.SetActive(false);
                 if (_hiddenCountdown != null) _hiddenCountdown.enabled = false;
             }
             else
             {
-                if (_hiddenSceneUi != null && _hiddenSceneUi.roomLabel != null)
-                    _hiddenSceneUi.roomLabel.gameObject.SetActive(true);
                 if (_hiddenCountdown != null) _hiddenCountdown.enabled = true;
             }
         }
