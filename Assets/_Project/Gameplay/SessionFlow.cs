@@ -242,7 +242,36 @@ namespace FallTower.Gameplay
             // RestPanel（sort=95）此前跨局残留，回主菜单后仍浮在 Boot 上（2026-10-29 实测泄漏）
             TowerTransitionUI.Shutdown();
             RestPanel.Shutdown();
+            // 跨场景静态接力（背包物品/回响币/属性状态）必须随会话清空：玩家 OnDestroy 在场景卸载时
+            // 会把当前状态写回静态缓存——死亡判负回 Boot 的路径不清场，下一局玩家会恢复上一局的
+            // 死亡状态"出生即死"（2026-10-30 桥接实测抓到）。Gameplay 不能引用 Inventory 程序集，
+            // 反射清（同 InGamePauseMenu.BackToMenu 的口径；该方法只覆盖暂停菜单退出路径）
+            ClearCarryStatics();
             Debug.Log("[Session] 对局结束：" + reason);
+        }
+
+        // 反射清 PlayerInventory._carryOver/_carryCoins 与 PlayerAttributesBody._carry；
+        // 目标类型缺失（程序集裁剪等）时静默跳过——不清场的后果是状态泄入新对局
+        private static void ClearCarryStatics()
+        {
+            int stacks = 0;
+            var invType = System.Type.GetType("FallTower.Inventory.PlayerInventory, Inventory");
+            if (invType != null)
+            {
+                var listField = invType.GetField("_carryOver", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                if (listField != null && listField.GetValue(null) is System.Collections.IList list)
+                {
+                    stacks = list.Count;
+                    list.Clear();
+                }
+                var coinsField = invType.GetField("_carryCoins", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                if (coinsField != null) coinsField.SetValue(null, 0);
+            }
+            var attrType = typeof(PlayerAttributesBody);
+            var carryField = attrType.GetField("_carry", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            if (carryField != null)
+                carryField.SetValue(null, System.Activator.CreateInstance(carryField.FieldType));
+            Debug.Log("[Session] 静态接力已清空（背包 " + stacks + " 堆），新对局从零开始");
         }
 
         // —— 房间奖励候选（§12.1：房间波次结算时登记，短休整三选一消费）——
