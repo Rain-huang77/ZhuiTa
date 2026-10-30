@@ -40,6 +40,15 @@ namespace FallTower.Gameplay
             UnityEngine.Object.DontDestroyOnLoad(go); // 随会话跨场景存活（同 SessionHost 口径）
         }
 
+        // 会话收尾（SessionFlow.EndMatch 调用）：随会话存活 = 会话结束必须销毁，
+        // 否则空面板壳（sortingOrder=95）跨局残留（2026-10-29 实测泄漏）
+        public static void Shutdown()
+        {
+            if (_instance == null) return;
+            UnityEngine.Object.Destroy(_instance.gameObject);
+            _instance = null;
+        }
+
         // 首场景装配：没有这一步面板永远不会被创建（显隐完全由 SessionFlow.PhaseChanged 驱动）
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -74,38 +83,40 @@ namespace FallTower.Gameplay
             var bg = _root.AddComponent<Image>();
             bg.color = new Color(0.06f, 0.05f, 0.08f, 0.95f);
 
+            // 顶部元素排在常驻倒计时（OnGUI「塌陷倒計時」占屏幕顶 y24~64，画在一切 uGUI 之上）
+            // 之下：旧 title y18~70 与倒计时叠字（2026-10-29 遮挡实测），全链依次下移
             _title = NewText(rootRect, "Title", 38f, new Color(0.79f, 0.64f, 0.15f), TextAlignmentOptions.Center);
             _title.rectTransform.anchorMin = _title.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             _title.rectTransform.pivot = new Vector2(0.5f, 1f);
-            _title.rectTransform.anchoredPosition = new Vector2(0f, -18f);
+            _title.rectTransform.anchoredPosition = new Vector2(0f, -84f);
             _title.rectTransform.sizeDelta = new Vector2(1864f, 52f);
 
             _timer = NewText(rootRect, "Timer", 30f, ParchmentColor, TextAlignmentOptions.Center);
             _timer.rectTransform.anchorMin = _timer.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             _timer.rectTransform.pivot = new Vector2(0.5f, 1f);
-            _timer.rectTransform.anchoredPosition = new Vector2(0f, -78f);
+            _timer.rectTransform.anchoredPosition = new Vector2(0f, -148f);
             _timer.rectTransform.sizeDelta = new Vector2(1864f, 40f);
 
             _rewards = NewRect("Rewards", rootRect);
             _rewards.anchorMin = _rewards.anchorMax = new Vector2(0.5f, 1f);
             _rewards.pivot = new Vector2(0.5f, 1f);
-            _rewards.anchoredPosition = new Vector2(0f, -128f);
+            _rewards.anchoredPosition = new Vector2(0f, -200f);
             _rewards.sizeDelta = new Vector2(860f, 250f); // 3 行候选（60/122/184 起各 56 高）
 
             _actions = NewRect("Actions", rootRect);
             _actions.anchorMin = _actions.anchorMax = new Vector2(0.5f, 1f);
             _actions.pivot = new Vector2(0.5f, 1f);
-            _actions.anchoredPosition = new Vector2(0f, -390f);
+            _actions.anchoredPosition = new Vector2(0f, -470f);
             _actions.sizeDelta = new Vector2(860f, 200f);
 
             _chronicle = NewText(rootRect, "Chronicle", 22f, new Color(0.62f, 0.58f, 0.52f), TextAlignmentOptions.Left);
-            Stretch(_chronicle.rectTransform, 30f, 30f, 550f, 130f);
+            Stretch(_chronicle.rectTransform, 30f, 30f, 690f, 130f);
             _chronicle.overflowMode = TextOverflowModes.Ellipsis; // 纪要过多时截断（2026-10-29 用户报文字遮挡）
 
             _redist = NewRect("Redist", rootRect);
             _redist.anchorMin = _redist.anchorMax = new Vector2(0.5f, 1f);
             _redist.pivot = new Vector2(0.5f, 1f);
-            _redist.anchoredPosition = new Vector2(0f, -240f);
+            _redist.anchoredPosition = new Vector2(0f, -200f); // 与 Rewards 互斥显示，同位摆放（旧 -240 与按钮区叠 70px）
             _redist.sizeDelta = new Vector2(860f, 220f);
 
             _doneBtn = NewButton(rootRect, "Done", "完成休整", new Vector2(260f, 60f),

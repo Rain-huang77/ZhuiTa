@@ -238,6 +238,10 @@ namespace FallTower.Gameplay
             SetPhase(Phase.Idle);
             PendingRewards.Clear();
             if (_host != null) { _host.EndHost(); _host = null; }
+            // 随会话存活的局内 UI 单例必须随会话销毁：TowerTransitionUI（楼层横幅 sort=5000）与
+            // RestPanel（sort=95）此前跨局残留，回主菜单后仍浮在 Boot 上（2026-10-29 实测泄漏）
+            TowerTransitionUI.Shutdown();
+            RestPanel.Shutdown();
             Debug.Log("[Session] 对局结束：" + reason);
         }
 

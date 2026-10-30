@@ -138,10 +138,12 @@ namespace FallTower.Gameplay
         {
             var root = (RectTransform)transform;
 
+            // 顶部三件套排在常驻倒计时（OnGUI「塌陷倒計時」占屏幕顶 y24~64，画在一切 uGUI 之上）
+            // 之下：旧 y-26~-122 与倒计时叠字、时间/状态自咬 4px（2026-10-29 遮挡实测）
             var barBg = NewRect("BarBg", root);
             barBg.anchorMin = barBg.anchorMax = new Vector2(0.5f, 1f);
             barBg.pivot = new Vector2(0.5f, 1f);
-            barBg.anchoredPosition = new Vector2(0f, -26f);
+            barBg.anchoredPosition = new Vector2(0f, -76f);
             barBg.sizeDelta = new Vector2(640f, 16f);
             var bg = barBg.gameObject.AddComponent<Image>();
             bg.color = new Color(0.08f, 0.06f, 0.08f, 0.85f);
@@ -158,13 +160,13 @@ namespace FallTower.Gameplay
             _timeText = NewText(root, "Time", 30f, Parchment, TextAlignmentOptions.Center);
             _timeText.rectTransform.anchorMin = _timeText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             _timeText.rectTransform.pivot = new Vector2(0.5f, 1f);
-            _timeText.rectTransform.anchoredPosition = new Vector2(0f, -48f);
+            _timeText.rectTransform.anchoredPosition = new Vector2(0f, -98f);
             _timeText.rectTransform.sizeDelta = new Vector2(400f, 44f);
 
             _stateText = NewText(root, "State", 24f, GrayStop, TextAlignmentOptions.Center);
             _stateText.rectTransform.anchorMin = _stateText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             _stateText.rectTransform.pivot = new Vector2(0.5f, 1f);
-            _stateText.rectTransform.anchoredPosition = new Vector2(0f, -88f);
+            _stateText.rectTransform.anchoredPosition = new Vector2(0f, -148f);
             _stateText.rectTransform.sizeDelta = new Vector2(500f, 34f);
         }
 

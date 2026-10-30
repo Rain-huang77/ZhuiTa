@@ -57,6 +57,16 @@ namespace FallTower.Gameplay
             _instance.SetAlpha(1f);
         }
 
+        // 会话收尾（SessionFlow.EndMatch 调用）：本 UI 是 DontDestroyOnLoad 单例，对局结束回
+        // Boot/Lobby 后若不销毁，最后一条楼层横幅（sortingOrder=5000）会一直浮在主菜单上
+        // （2026-10-29 实测泄漏：主菜单上残留"第2层房间"金字横幅）
+        public static void Shutdown()
+        {
+            if (_instance == null) return;
+            Destroy(_instance.gameObject);
+            _instance = null;
+        }
+
         private static void EnsureInstance()
         {
             if (_instance != null) return;

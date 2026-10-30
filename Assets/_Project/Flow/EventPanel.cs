@@ -369,7 +369,8 @@ namespace FallTower.Gameplay
             _title.rectTransform.anchorMin = _title.rectTransform.anchorMax = new Vector2(0f, 1f);
             _title.rectTransform.pivot = new Vector2(0f, 1f);
             _title.rectTransform.anchoredPosition = new Vector2(28f, -14f);
-            _title.rectTransform.sizeDelta = new Vector2(864f, 44f);
+            // 标题框右界收到币数区（右侧 320 宽）左缘之外：旧 864 宽时长标题文字直接写进"回响币：N"里
+            _title.rectTransform.sizeDelta = new Vector2(520f, 44f);
 
             _coins = NewText(rect, "Coins", 24f, ParchmentColor, TextAlignmentOptions.Right);
             _coins.rectTransform.anchorMin = _coins.rectTransform.anchorMax = new Vector2(1f, 1f);

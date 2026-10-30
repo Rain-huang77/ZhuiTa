@@ -186,6 +186,9 @@ namespace FallTower.Gameplay
             }
             _roundEndTitle.text = "轮末承伤分配（第 " + _encounter.Engine.Round + " 轮）";
             _roundEndPanel.gameObject.SetActive(summaries.Count > 0);
+            // 轮末面板（居中 860×620，顶 y230）与先手条（y186~296）相交 66px，标题压在先手条
+            // 尾部下——分配期间先手信息已进面板，先手条整体让位隐藏（2026-10-29 实测遮挡）
+            if (_turnBar != null && summaries.Count > 0) _turnBar.gameObject.SetActive(false);
             if (summaries.Count == 0)
             {
                 // 本轮无剩余伤害：直接放行（罕见：全被防御/护盾吃掉）
@@ -207,26 +210,32 @@ namespace FallTower.Gameplay
 
             var label = NewText(row, "Label", 27f, Parchment, TextAlignmentOptions.Left);
             label.text = domainName + " 承伤 " + s.Amount + " 点" + (s.Shielded > 0 ? "（护盾吸收 " + s.Shielded + "）" : "");
-            Stretch(label.rectTransform, 20f, 260f, 0f, 58f);
+            Stretch(label.rectTransform, 20f, 120f, 0f, 58f);
 
+            // 控件排收进行内（行高 110，中心 ±55）：y=-30 时按钮占 [-54,-6]，不再溢出行底
+            // 压进下一行的 Label 区（行距 122、旧 y=-80 时溢出 49px，两行承伤时文字互叠）
             var minus = NewButton(row, "Minus", "-", new Vector2(48f, 48f), ButtonNormal,
                 () => AdjustFirst(s.Domain, -1));
-            minus.GetComponent<RectTransform>().anchoredPosition = new Vector2(-70f, -80f);
+            minus.GetComponent<RectTransform>().anchoredPosition = new Vector2(-70f, -30f);
 
             var valueText = NewText(row, "Value", 27f, Color.white, TextAlignmentOptions.Center);
             valueText.text = _firstValues[s.Domain].ToString();
             valueText.rectTransform.sizeDelta = new Vector2(64f, 48f);
-            valueText.rectTransform.anchoredPosition = new Vector2(0f, -80f);
+            valueText.rectTransform.anchoredPosition = new Vector2(0f, -30f);
             _valueByDomain[s.Domain] = valueText;
 
             var plus = NewButton(row, "Plus", "+", new Vector2(48f, 48f), ButtonNormal,
                 () => AdjustFirst(s.Domain, 1));
-            plus.GetComponent<RectTransform>().anchoredPosition = new Vector2(70f, -80f);
+            plus.GetComponent<RectTransform>().anchoredPosition = new Vector2(70f, -30f);
 
+            // 双属性读数左锚自 Plus 右侧起（旧居中锚 x∈[-30,270] 与数值框/加号按钮矩形相交，
+            // "力量/敏捷：x/x" 左对齐文字直接压在按钮上——2026-10-29 用户截图实测）
             var second = NewText(row, "Second", 25f, Parchment, TextAlignmentOptions.Left);
             second.text = firstAttr + " / " + secondAttr + "：" + (_firstValues[s.Domain]) + " / " + (s.Amount - _firstValues[s.Domain]);
-            second.rectTransform.anchoredPosition = new Vector2(120f, -80f);
-            second.rectTransform.sizeDelta = new Vector2(300f, 48f);
+            var secondRect = second.rectTransform;
+            secondRect.anchorMin = secondRect.anchorMax = secondRect.pivot = new Vector2(0f, 0.5f);
+            secondRect.anchoredPosition = new Vector2(120f, -30f);
+            secondRect.sizeDelta = new Vector2(360f, 48f);
             _secondAttrByDomain[s.Domain] = new object[] { second, s, firstAttr, secondAttr };
         }
 
@@ -257,6 +266,8 @@ namespace FallTower.Gameplay
         public void HideRoundEnd()
         {
             if (_roundEndPanel != null) _roundEndPanel.gameObject.SetActive(false);
+            // 先手条随轮末面板让位隐藏（ShowRoundEnd），面板收起即恢复
+            if (_turnBar != null) _turnBar.gameObject.SetActive(true);
         }
 
         private void OnConfirmAllocation()
@@ -309,23 +320,28 @@ namespace FallTower.Gameplay
 
             var root = (RectTransform)transform;
 
-            _turnBar = NewText(root, "TurnBar", 30f, Parchment, TextAlignmentOptions.Center);
-            _turnBar.rectTransform.anchorMin = _turnBar.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-            _turnBar.rectTransform.pivot = new Vector2(0.5f, 1f);
-            _turnBar.rectTransform.anchoredPosition = new Vector2(0f, -150f);
-            _turnBar.rectTransform.sizeDelta = new Vector2(1500f, 110f);
+            // 先手条：顶锚从属性环（PlayerHud 左上 400×300）右侧起——居中摆时长文本换行会
+            // 盖进属性环与四维状态区（2026-10-29 遮挡实测：环 y24~324 与旧 turnBar y150~260 相交）
+            _turnBar = NewText(root, "TurnBar", 30f, Parchment, TextAlignmentOptions.Left);
+            _turnBar.rectTransform.anchorMin = _turnBar.rectTransform.anchorMax = new Vector2(0f, 1f);
+            _turnBar.rectTransform.pivot = new Vector2(0f, 1f);
+            _turnBar.rectTransform.anchoredPosition = new Vector2(460f, -186f);
+            _turnBar.rectTransform.sizeDelta = new Vector2(1400f, 110f);
 
+            // 四维状态放先手条正下方（x=460 起的左列）：左上角被属性环（y≤324）与队伍条（y328~528）
+            // 占满，旧位 (24,-200) 与环叠 124px、(24,-340) 与队伍条叠——移到环右侧竖列（2026-10-29）
             _status = NewText(root, "Status", 27f, Parchment, TextAlignmentOptions.Left);
             _status.rectTransform.anchorMin = _status.rectTransform.anchorMax = new Vector2(0f, 1f);
             _status.rectTransform.pivot = new Vector2(0f, 1f);
-            _status.rectTransform.anchoredPosition = new Vector2(24f, -200f);
+            _status.rectTransform.anchoredPosition = new Vector2(460f, -310f);
             _status.rectTransform.sizeDelta = new Vector2(380f, 260f);
 
+            // 战斗日志右缘收到塔身刻度尺（SessionHud 右缘 x≈1764）左侧，长行不再压楼层刻度字
             _log = NewText(root, "Log", 24f, Parchment, TextAlignmentOptions.Left);
             _log.overflowMode = TextOverflowModes.Ellipsis; // 战斗日志防溢出
             _log.rectTransform.anchorMin = _log.rectTransform.anchorMax = new Vector2(1f, 0.5f);
             _log.rectTransform.pivot = new Vector2(1f, 0.5f);
-            _log.rectTransform.anchoredPosition = new Vector2(-24f, 0f);
+            _log.rectTransform.anchoredPosition = new Vector2(-172f, 0f);
             _log.rectTransform.sizeDelta = new Vector2(540f, 620f);
 
             _actions = NewRect("Actions", root);

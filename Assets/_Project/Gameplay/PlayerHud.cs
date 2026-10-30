@@ -306,7 +306,7 @@ namespace FallTower.Gameplay
             var root = (RectTransform)transform;
             var bar = NewRect("PartyBar", root);
             bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(0f, 1f);
-            bar.anchoredPosition = new Vector2(24f, -300f);
+            bar.anchoredPosition = new Vector2(24f, -328f); // 贴属性环底（环 y24~324；旧 -300 与环叠 24px）
             bar.sizeDelta = new Vector2(240f, 4 * 44f + 3 * 8f);
 
             for (int i = 0; i < 4; i++)
