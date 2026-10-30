@@ -118,6 +118,8 @@
 
 - [2026-10-29 14:20:00] 局内 UI 布局基准定稿（用户实机验收「就这样用」）：2026-10-29 两轮遮挡修复（CombatHud 分配行三处+先手条/四维/日志、SessionHud 顶部三件套、PlayerHud 队伍条、RestPanel 全链、EventPanel 标题）后的布局数值已固化为 Docs/局内UI布局基准.md——新增/调整任何局内 UI 必须先对照该文档分区图（禁占区：顶部 y0-190、左上 x24-424/y24-528、右缘 x1748-1896、底部中央±280），改布局先改文档再改代码。关键铁律：倒计时是 OnGUI 画在一切 uGUI 之上（占顶部 y0-64），所有 uGUI 顶部元素从 y76 起排；先手条/四维状态在 x460 起的左列（避属性环+队伍条）；文本框宽按最长文案×字号+10% 预留，长文本 Ellipsis/自动缩放。
 
+- [2026-10-29 15:40:00] 局内 UI 三组件自旧工作副本（E:\Git\坠落之塔，停在 e7bd4d1）迁入：InventoryUIFixer（背包 Desc/Effect/Coins 遮挡运行时修正，ZhuiTa 的 UI_Inventory.prefab 布局与旧副本完全一致、遮挡同样存在）、InventoryDeathGate（死亡封背包防「开关背包复活」，注意 ZhuiTa 死亡已有判负结算、本门闩防结算画面期间乱动）、InGamePauseMenu（适配版：ESC 暂停弹窗，配色改用 ZhuiTa 局内同源色板，返回主菜单=清静态接力+切 Boot，会话 UI 清理由 SessionFlow 场景钩子 EndMatch 自动完成——UI.asmdef 已加 Inventory 引用）。三者均 RuntimeInitializeOnLoadMethod 自安装，编译后即生效。旧副本不再使用：其未提交的 10-04 实时攻击系统（FirstPersonAttack）不迁——ZhuiTa 战斗已改回合制（CombatHud）。
+
 ### Reference
 - [2026-10-28 19:02:50] 《坠塔》网页原型逻辑参考：桌面 falltower-portable.zip（50.6MB，内置node.exe+node_modules；桌面另有 (1) 后缀重复下载，MD5 B6A9C79CA22818AB6C5654D2F5108602 与正主完全一致——2026-10-28 确认是同一份文件别当新版分析）已解压到 %TEMP%\falltower-read（临时目录，丢失就从桌面zip重解压，排除 node_modules/runtime）。玩法真源=src/core/*（game.ts runGame=完整对局流程真源：assemble→7层循环→第8层王座厅 runThrone[内奸亮牌转造物/撤离追击]→撤离仪式 30s 读条→结局判定 escape/evacFail/collapse/allLoyalDead/invitation+罪忆结局；7层下行+战斗轮末批量结算、房间/休整/审判/暗手/罪忆、确定性种子）；game/*=WS联机外壳（协议/重连/TRTC语音）复用src/core；client2d=2D canvas前端；config/*13张表=策划案V2.0/V2.2数值源（恢复上限balance=24与README判17未收敛，Unity现用17）；**config/testTargets.json=验收指标表（§16-13 回归 14 项+§20-4 Demo KPI 11 项，target 带内=通过、警戒线=预警）——Job10 完整局实测的判定参考，Job10 已复刻其可单机验证子集（撤离仪式/4职业限定）**。已产出完整总结+未实现清单（BOSS阶段2技能/逃离flee/C17-C20配置缺失/28出身变体未消费等）交付用户。
 
