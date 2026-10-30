@@ -73,16 +73,16 @@ namespace FallTower.Inventory
             if (_bKeyToggle != null) _bKeyToggle.enabled = !dead;
             if (!dead) return;
 
-            // 死亡瞬间背包开着：强制收窗（不走 Close()——它会 re-enable FPC 扶起死人），
-            // 光标按"关包后"契约锁回。字段缺失（面板改版）只跳过收窗，不禁用守卫已生效
+            // 死亡瞬间背包开着：强制收窗（不走 Close()——它会 re-enable FPC 扶起死人）。
+            // 不动光标：死亡后光标归判负流程所有（SessionFlow.OnLocalPlayerDied 解锁供
+            // 判负画面点击），此处锁回会把判负画面锁成不可点、30s 超时回 Boot 后仍锁定
+            //（2026-10-30 用户实测"死亡回主菜单鼠标不能显示"根因）
             if (IsOpenField == null || WindowField == null || _panel == null) return;
             if (IsOpenField.GetValue(_panel) is bool isOpen && isOpen)
             {
                 IsOpenField.SetValue(_panel, false);
                 if (WindowField.GetValue(_panel) is GameObject window && window != null)
                     window.SetActive(false);
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
             }
         }
     }

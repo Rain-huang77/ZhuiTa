@@ -111,13 +111,15 @@ namespace FallTower.UI
             _open = false;
             Time.timeScale = 1f;
             if (_root != null) _root.SetActive(false);
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
 
-            // 死亡态的控制权归 InventoryDeathGate：FPC/背包保持停用，恢复只对活人生效
-            // （单机判负流程出结算画面期间，ESC 恢复也不应让玩家重新走动）
+            // 死亡态的控制权归 InventoryDeathGate：FPC/背包保持停用，恢复只对活人生效；
+            // 光标同样归判负流程所有（OnLocalPlayerDied 解锁供判负画面点击）——死亡态关暂停
+            // 不得锁回，否则判负画面点不了、30s 超时回 Boot 后光标仍锁死（2026-10-30 用户实测）
             var body = PlayerAttributesBody.Latest;
             if (body != null && body.IsDead) return;
+
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             foreach (var fps in GetSceneComponents<FirstPersonController>()) fps.enabled = true;
             foreach (var panel in GetSceneComponents<InventoryPanel>()) panel.enabled = true;
             foreach (var bKey in GetSceneComponents<InventoryBKeyToggle>()) bKey.enabled = true;
