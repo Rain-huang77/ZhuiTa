@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9c8f3e27f945354b96aeddbdee315fa, type: 3}
+  m_Name: LanNetConfig
+  m_EditorClassIdentifier: 
+  playerPrefab: {fileID: 4853814070144951722, guid: f35fb91380c15f242b542eb5f326be4b, type: 3}

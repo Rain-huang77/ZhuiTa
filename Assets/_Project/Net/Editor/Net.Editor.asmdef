@@ -1,0 +1,21 @@
+{
+    "name": "FallTower.Net.Editor",
+    "rootNamespace": "FallTower.Net.Editor",
+    "references": [
+        "FallTower.Net",
+        "Mirror",
+        "Mirror.Components",
+        "Mirror.Transports"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

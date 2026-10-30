@@ -119,6 +119,9 @@ GameObject:
   - component: {fileID: 7882379848386082830}
   - component: {fileID: 3728891246638116799}
   - component: {fileID: 8249426460230587323}
+  - component: {fileID: 9195381405726315186}
+  - component: {fileID: 6102658606152454652}
+  - component: {fileID: 6827639723354994255}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: PlayerFirstPerson
@@ -403,6 +406,74 @@ MonoBehaviour:
   _anchorPosition: {x: 0, y: 0.125, z: 0.027}
   _anchorRotation: {x: 0, y: 0, z: 0}
   _autoCalibrate: 1
+--- !u!114 &9195381405726315186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853814070144951722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  _assetId: 0
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
+--- !u!114 &6102658606152454652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853814070144951722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a553cb17010b2403e8523b558bffbc14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  syncMethod: 0
+  syncDirection: 1
+  syncMode: 0
+  syncInterval: 0.05
+  target: {fileID: 3075823855476686675}
+  updateMethod: 0
+  syncPosition: 1
+  syncRotation: 1
+  syncScale: 0
+  onlySyncOnChange: 1
+  compressRotation: 1
+  interpolatePosition: 1
+  interpolateRotation: 1
+  interpolateScale: 1
+  coordinateSpace: 0
+  timelineOffset: 1
+  showGizmos: 0
+  showOverlay: 0
+  overlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  bufferResetMultiplier: 3
+  positionSensitivity: 0.01
+  rotationSensitivity: 0.01
+  scaleSensitivity: 0.01
+--- !u!114 &6827639723354994255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853814070144951722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58178ac1f134b8740ad4030258fb7d61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  syncMethod: 0
+  syncDirection: 1
+  syncMode: 0
+  syncInterval: 0
 --- !u!1 &6809859010222676571
 GameObject:
   m_ObjectHideFlags: 0
@@ -1908,6 +1979,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9055471834529524789, guid: dec932cd226b1c4428b9583068e21534, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5835849592487844825}
+    - targetCorrespondingSourceObject: {fileID: 9055471834529524789, guid: dec932cd226b1c4428b9583068e21534, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4572651012436363965}
   m_SourcePrefab: {fileID: 100100000, guid: dec932cd226b1c4428b9583068e21534, type: 3}
 --- !u!4 &4204866421646580003 stripped
 Transform:
@@ -1936,6 +2010,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 407ecf2d5fe7d0047bb33e8d7b97aa7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4572651012436363965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7457378108207993114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f6f3bf89aa97405989c802ba270f815, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  syncMethod: 0
+  syncDirection: 1
+  syncMode: 0
+  syncInterval: 0
+  clientAuthority: 0
+  animator: {fileID: 4239595447914500570}
 --- !u!4 &7797487203565915040 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8566038954248222351, guid: dec932cd226b1c4428b9583068e21534, type: 3}

@@ -1,0 +1,22 @@
+{
+    "name": "FallTower.Net",
+    "rootNamespace": "FallTower.Net",
+    "references": [
+        "Mirror",
+        "Mirror.Components",
+        "Mirror.Transports",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Gameplay",
+        "Inventory"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

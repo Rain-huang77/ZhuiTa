@@ -10,7 +10,7 @@ namespace FallTower.UI
     // 在此 Tuanjie 构建中不渲染（2026-10-12 实测 CreatePrimitive(Quad) 全部不上屏，手工网格正常）。
     // 贴片与牌面平行（轴向与牌匾本地轴对齐→零变形），纵横比在世界空间精确拟合后回除各轴缩放；
     // 透明 Fade 混合透出木纹、不投影；姿态轴判定与特写展示同一套（特写里人物始终正立）。
-    // 本地原型：单玩家一次抽签；未来 NGO 联机时按玩家各自抽签（种子走 NetworkVariable，待接线）。
+    // 本地原型：单玩家一次抽签；未来 Mirror 联机时按玩家各自抽签（种子由服务器下发 Rpc，待接线）。
     [DefaultExecutionOrder(-200)] // Awake 阶段先于 TableCharacterPicker.Start 读槽位下标
     public class CharacterCardPool : MonoBehaviour
     {
